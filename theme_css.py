@@ -88,6 +88,7 @@ header nav a:hover{color:var(--text)}
 .drawer{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;
   padding:90px 28px 40px;transform:translateX(100%);transition:transform .45s var(--ease);overflow-y:auto}
 .drawer.open{transform:none}
+body:has(.drawer.open){overflow:hidden}
 .drawer>a{font-family:var(--serif);font-size:28px;padding:14px 0;border-bottom:1px solid var(--line)}
 .drawer>a[data-search-open],.drawer>a[target]{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--gold);
   letter-spacing:.04em}
@@ -100,7 +101,7 @@ header nav a:hover{color:var(--text)}
 /* ---------- HERO (home) ---------- */
 .hx{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--bg)}
 .hx-media{position:absolute;top:0;right:0;bottom:0;width:58%}
-.hx-media img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hx-media img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 .hx-media::after{content:"";position:absolute;inset:0;
   background:linear-gradient(90deg,var(--bg) 0%,rgba(12,10,9,.72) 22%,rgba(12,10,9,.12) 55%,rgba(12,10,9,.25) 100%),
              linear-gradient(0deg,var(--bg) 0%,transparent 28%)}
@@ -292,7 +293,7 @@ footer .bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wra
 
 /* ---------- SUBPAGE HERO ---------- */
 .subhero{position:relative;min-height:72vh;display:flex;align-items:flex-end;overflow:hidden}
-.subhero .bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 30%}
+.subhero .bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center 62%}
 .subhero .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,10,9,.55) 0%,rgba(12,10,9,.25) 35%,rgba(12,10,9,.92) 88%,var(--bg) 100%),
   linear-gradient(90deg,rgba(12,10,9,.6),transparent 60%)}
 .subhero .inner{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%;padding:0 28px 70px}
@@ -472,7 +473,7 @@ body.past-hero .mcta{transform:none}
   .sh{grid-template-columns:1fr;gap:20px;margin-bottom:44px}
   .hx{align-items:flex-end}
   .hx-media{width:100%;height:68%;bottom:auto}
-  .hx-media::after{background:linear-gradient(0deg,var(--bg) 4%,rgba(12,10,9,.55) 45%,rgba(12,10,9,.2) 100%)}
+  .hx-media::after{inset:-2px 0;background:linear-gradient(0deg,var(--bg) 6%,rgba(12,10,9,.55) 45%,rgba(12,10,9,.2) 100%)}
   .hx-inner{padding:52vh 22px 60px}
   .split{grid-template-columns:1fr;gap:40px;padding:80px 22px}
   .split.rev .media{order:0}
@@ -490,7 +491,10 @@ body.past-hero .mcta{transform:none}
 }
 @media(max-width:760px){
   .mcta{display:block}
-  .to-top{bottom:84px;right:16px}
+  /* na telefonie strzalka "do gory" zaslaniala karty; dolny pasek CTA wystarczy */
+  .to-top{display:none}
+  body{padding-bottom:76px}
+  body:has(.calc-bar){padding-bottom:0}
 }
 @media(max-width:600px){
   .wrap{padding:0 18px}
@@ -524,7 +528,10 @@ body.past-hero .mcta{transform:none}
   .review p{font-size:16.5px}
   .contact-card{padding:26px}
   .map,.map iframe{min-height:300px}
-  .f-grid{grid-template-columns:1fr;gap:34px}
+  .f-grid{grid-template-columns:1fr 1fr;gap:34px 20px}
+  .f-grid>div:first-child,.f-grid>.col:last-child{grid-column:1 / -1}
+  footer{padding:60px 0 28px}
+  footer .bottom{margin-top:40px;flex-direction:column;gap:6px}
   .price-item{grid-template-columns:1fr auto;padding:18px 18px;gap:10px 16px}
   .price-item .book{grid-column:1 / -1}
   .price-item .book .btn{width:100%}
@@ -538,6 +545,35 @@ body.past-hero .mcta{transform:none}
   .gift-wrap{grid-template-columns:1fr}
   .cta-band{padding:100px 20px}
   .s-box{padding:8vh 12px 12px}
+}
+
+/* ---------- iPhone (critique 2026-12-05) ---------- */
+@media(max-width:600px){
+  /* cel dotyku >= 44px */
+  .s-open,.burger{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  .drawer .close{width:44px;height:44px;top:16px;right:14px}
+  .share-row a,.share-row button,.chip,.filters button,footer .soc a{min-height:44px;display:inline-flex;align-items:center}
+  .calc-bar .clear{min-height:44px;padding:0 8px}
+  /* cennik: nazwa+cena w jednym wierszu, "Rezerwuj" pod cena, bez pelnej szerokosci */
+  .price-item{grid-template-columns:1fr auto;gap:4px 14px;padding:16px 16px 12px}
+  .price-item .amt{grid-column:2;grid-row:1;align-self:start;font-size:20px}
+  .price-item .book{grid-column:2;grid-row:2;justify-self:end;align-self:end}
+  .price-item .book .btn{width:auto;min-height:40px;padding:8px 0 8px 10px}
+  .price-item .txt{grid-column:1;grid-row:1 / span 2}
+  .price-item h3{font-size:19px}
+  /* dlugi akapit wyrownany do lewej czyta sie latwiej */
+  .intro-band{padding:44px 18px 10px;text-align:left}
+  .intro-band p{font-size:17px}
+  /* opinie: karuzela zamiast 6 kart w pionie */
+  .reviews{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 8px;
+    scrollbar-width:none}
+  .reviews::-webkit-scrollbar{display:none}
+  .review{flex:0 0 84%;scroll-snap-align:center}
+  .split .media{aspect-ratio:4/3}
+  .split{padding:56px 18px}
+  .sh{margin-bottom:34px}
+  section.block{padding:76px 0}
+  .hx-media img{object-position:65% 40%}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

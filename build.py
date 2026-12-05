@@ -87,7 +87,7 @@ def A(path):
     return "/" + path.lstrip("/")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VER = "21"  # cache-busting wersja dla styles.css / translations.js / app.js
+VER = "22"  # cache-busting wersja dla styles.css / translations.js / app.js
 BOOKSY = "https://badangel86.booksy.com/a/"
 # Numer telefonu — mocny sygnal lokalny (NAP) dla Google. Uzupelnic!
 PHONE = ""
@@ -719,7 +719,7 @@ def h2(a_key, b_key, cls="h2"):
     return f'<h2 class="{cls}">{P(a_key)} <em>{P(b_key)}</em></h2>'
 
 
-HERO_IMG = "assets/gallery/makijaz/02.jpg"
+HERO_IMG = "assets/gallery/manicure/41.jpg"
 MAPS_DIR = ("https://www.google.com/maps/dir/?api=1&destination="
             "Salon+Urody+BAD+ANGEL,+aleja+Wyzwolenia+5%2F10,+70-552+Szczecin")
 
@@ -809,7 +809,7 @@ def build_index():
     html += f"""
 <main>
   <section class="hx" id="hero">
-    <div class="hx-media"><img src="/{HERO_IMG}" alt="Makijaż — Salon Urody BAD ANGEL Szczecin" fetchpriority="high"></div>
+    <div class="hx-media"><img src="/{HERO_IMG}" alt="Manicure — Salon Urody BAD ANGEL Szczecin" fetchpriority="high"></div>
     <div class="hx-inner">
       <div class="hx-copy">
         <span class="open-badge" data-open-badge></span>
