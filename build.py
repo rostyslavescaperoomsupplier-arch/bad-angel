@@ -4,7 +4,7 @@
 Generator statycznej strony Salon Urody BAD ANGEL.
 Tworzy: styles.css, index.html, strony usług (usluga-*.html),
 strony mastrów (mistrz-*.html) oraz README z listą potrzebnych zdjęć.
-Rezerwacja każdej usługi prowadzi na Booksy.
+Rezerwacja: Booksy albo (gdy BOOKSY_ON = False) Instagram salonu.
 """
 import os
 import re
@@ -87,11 +87,17 @@ def A(path):
     return "/" + path.lstrip("/")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VER = "17"  # cache-busting wersja dla styles.css / translations.js / app.js
+VER = "18"  # cache-busting wersja dla styles.css / translations.js / app.js
 BOOKSY = "https://badangel86.booksy.com/a/"
 # Numer telefonu — mocny sygnal lokalny (NAP) dla Google. Uzupelnic!
 PHONE = ""
 IG = "https://www.instagram.com/badangel_wyzwolenia"
+# Booksy tymczasowo wylaczone (2026-12-05): przyciski rezerwacji prowadza na
+# Instagram, link "Booksy" w stopce i przycisk "Wszystkie opinie" znikaja.
+# Zeby wrocic: BOOKSY_ON = True, przywrocic teksty z commita "Booksy off"
+# (i18n.py, seo_content.py, landing_content.py) i przebudowac.
+BOOKSY_ON = False
+BOOK = BOOKSY if BOOKSY_ON else IG
 FB = "https://www.facebook.com/"
 
 # Domena własna: badangelsalonpiękności.pl (punycode dla DNS/GitHub Pages).
@@ -182,7 +188,7 @@ CATEGORIES = [
              ("Masaż rąk", "", "20 min", "72 zł"),
              ("Masaż twarzy", "", "30 min", "81 zł"),
          ]),
-    dict(slug="spa", name="Parafina & SPA dłoni", tag="Pielęgnacja",
+    dict(slug="spa", name="SPA dłoni i stóp", tag="Pielęgnacja",
          lead="Regeneracja dla zmęczonych dłoni",
          intro="Zabiegi parafinowe i SPA głęboko nawilżają, wygładzają i poprawiają krążenie. "
                "Idealne dla suchej, zmęczonej skóry dłoni.",
@@ -206,6 +212,11 @@ CATEGORIES = [
              ("Redukcja rozstępów brzucha", "", "1 g 30 min", "670,50 zł"),
              ("Redukcja rozstępów brzuch + boki", "", "2 g 30 min", "989,10 zł"),
          ]),
+    dict(slug="makijaz", name="Makijaż i włosy", tag="Stylizacja",
+         lead="Gotowa na swoje wydarzenie",
+         intro="Makijaż dzienny, okolicznościowy i ślubny, loki i fale oraz przedłużanie "
+               "włosów naturalnych i bio proteinowych.",
+         items=[]),
 ]
 
 # Cennik jest edytowalny przez bota Telegram: site_data.json["services"] nadpisuje
@@ -764,8 +775,8 @@ def salon_ld(rating=False):
                 "@type": "Service", "name": f"{c['name']} Szczecin",
                 "url": f"{SITE_URL}/usluga-{c['slug']}.html"}}
             for c in CATEGORIES],
-        "sameAs": [BOOKSY],
-        "potentialAction": {"@type": "ReserveAction", "target": BOOKSY,
+        "sameAs": [BOOKSY if BOOKSY_ON else IG],
+        "potentialAction": {"@type": "ReserveAction", "target": BOOK,
                             "name": "Rezerwacja online"},
     }
     if PHONE:
@@ -853,7 +864,7 @@ def header_html(page="", alt_page=None):
         <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
     </button>
     {lang_switch(page, alt_page)}
-    <a class="btn solid sm" href="{BOOKSY}" target="_blank" rel="noopener" data-i18n="btn_book">{P('btn_book')}</a>
+    <a class="btn solid sm" href="{BOOK}" target="_blank" rel="noopener" data-i18n="btn_book">{P('btn_book')}</a>
     <button class="burger" aria-label="Menu" onclick="document.getElementById('drawer').classList.add('open')">
       <span></span><span></span><span></span>
     </button>
@@ -868,7 +879,7 @@ def header_html(page="", alt_page=None):
   <a href="{U()}#opinie" onclick="closeDrawer()" data-i18n="nav_reviews">{P('nav_reviews')}</a>
   <a href="{U()}#kontakt" onclick="closeDrawer()" data-i18n="nav_contact">{P('nav_contact')}</a>
   <a href="#" data-search-open onclick="closeDrawer()" data-i18n="search_label">{P('search_label')}</a>
-  <a href="{BOOKSY}" target="_blank" rel="noopener" data-i18n="book_online">{P('book_online')}</a>
+  <a href="{BOOK}" target="_blank" rel="noopener" data-i18n="book_online">{P('book_online')}</a>
   {lang_switch(page, alt_page)}
 </div>
 
@@ -887,6 +898,9 @@ def header_html(page="", alt_page=None):
 </div>"""
 
 
+BOOKSY_FOOT = f'<a href="{BOOKSY}" target="_blank" rel="noopener">Booksy</a>' if BOOKSY_ON else ""
+
+
 def footer_html():
     return f"""
 <footer>
@@ -894,14 +908,14 @@ def footer_html():
   <div class="soc">
     <a href="{IG}" target="_blank" rel="noopener">Instagram</a>
     <a href="{FB}" target="_blank" rel="noopener">Facebook</a>
-    <a href="{BOOKSY}" target="_blank" rel="noopener">Booksy</a>
+    {BOOKSY_FOOT}
   </div>
   <small>© 2026 Salon Urody BAD ANGEL · aleja Wyzwolenia 5/10, Szczecin</small>
 </footer>
 
 <button class="to-top" id="toTop" aria-label="Do góry">↑</button>
 <div class="mcta">
-  <a class="btn solid" href="{BOOKSY}" target="_blank" rel="noopener" data-i18n="btn_book_visit">{P('btn_book_visit')}</a>
+  <a class="btn solid" href="{BOOK}" target="_blank" rel="noopener" data-i18n="btn_book_visit">{P('btn_book_visit')}</a>
 </div>
 <div class="lb" id="lightbox">
   <button class="lb-close" aria-label="Zamknij">&times;</button>
@@ -1016,6 +1030,7 @@ ALT_PHRASES = {
     "masaz": ["Masaż relaksacyjny", "Masaż pleców", "Masaż klasyczny"],
     "blizny": ["Mikroneedling twarzy", "Zabieg na blizny", "Terapia mikroigłowa"],
     "spa": ["Zabieg SPA na dłonie", "Pielęgnacja SPA"],
+    "makijaz": ["Makijaż okolicznościowy", "Makijaż ślubny", "Loki i fale"],
 }
 
 
@@ -1130,6 +1145,8 @@ def build_index():
           <h4>{m['name']}</h4><span data-i18n="role_{m['slug']}">{mrole}</span>
         </a>"""
 
+    ALL_REVIEWS_BTN = (f'<div class="btns" style="margin-top:48px"><a class="btn ghost" href="{BOOKSY}" target="_blank" '
+                       f'rel="noopener" data-i18n="all_reviews">{P("all_reviews")}</a></div>') if BOOKSY_ON else ""
     rv = ""
     for i, r in enumerate(REVIEWS):
         rv += f"""
@@ -1152,7 +1169,7 @@ def build_index():
                                        "opens": "09:00", "closes": "20:00"}],
         "aggregateRating": {"@type": "AggregateRating", "ratingValue": RATING, "reviewCount": REVIEWS_COUNT},
         "priceRange": "50-600 PLN",
-        "sameAs": [BOOKSY],
+        "sameAs": [BOOKSY if BOOKSY_ON else IG],
     }
     faq_ld = {
         "@context": "https://schema.org",
@@ -1181,7 +1198,7 @@ def build_index():
       <div class="rating"><span class="stars">{STARS}</span> &nbsp;<span data-i18n="hero_rating">{P('hero_rating')}</span></div>
     </div>
     <div class="bottom"><div class="btns">
-      <a class="btn solid" href="{BOOKSY}" target="_blank" rel="noopener" data-i18n="btn_book_visit">{P('btn_book_visit')}</a>
+      <a class="btn solid" href="{BOOK}" target="_blank" rel="noopener" data-i18n="btn_book_visit">{P('btn_book_visit')}</a>
       <a class="btn ghost" href="#uslugi" data-i18n="btn_see_services">{P('btn_see_services')}</a>
     </div></div>
     <div class="cue" aria-hidden="true"><i></i><span data-i18n="hero_cue">{P('hero_cue')}</span></div>
@@ -1254,7 +1271,7 @@ def build_index():
     <div class="wrap">
       <div class="section-head reveal"><h2 data-i18n="sec_reviews_title">{P('sec_reviews_title')}</h2><p><span class="stars">{STARS}</span> &nbsp;<span data-i18n="sec_reviews_sub">{P('sec_reviews_sub')}</span></p></div>
       <div class="reviews">{rv}</div>
-      <div class="btns" style="margin-top:48px"><a class="btn ghost" href="{BOOKSY}" target="_blank" rel="noopener" data-i18n="all_reviews">{P('all_reviews')}</a></div>
+      {ALL_REVIEWS_BTN}
     </div>
   </section>
 
@@ -1290,7 +1307,7 @@ def build_index():
           <div class="info-row"><div class="k" data-i18n="contact_addr_label">{P('contact_addr_label')}</div><div class="v" data-i18n-html="contact_addr_value">{P('contact_addr_value')}</div></div>
           <div class="info-row"><div class="k" data-i18n="contact_hours_label">{P('contact_hours_label')}</div><div class="v" data-i18n-html="contact_hours_value">{P('contact_hours_value')}</div><span class="open-badge" data-open-badge></span></div>
           <div class="info-row"><div class="k" data-i18n="contact_amen_label">{P('contact_amen_label')}</div><div class="v" data-i18n="contact_amen_value">{P('contact_amen_value')}</div></div>
-          <div class="btns" style="justify-content:flex-start;padding:0;margin-top:34px"><a class="btn solid" href="{BOOKSY}" target="_blank" rel="noopener" data-i18n="contact_book">{P('contact_book')}</a></div>
+          <div class="btns" style="justify-content:flex-start;padding:0;margin-top:34px"><a class="btn solid" href="{BOOK}" target="_blank" rel="noopener" data-i18n="contact_book">{P('contact_book')}</a></div>
         </div>
         <div class="map"><iframe loading="lazy" src="https://www.google.com/maps?q=aleja+Wyzwolenia+5,+Szczecin&output=embed"></iframe></div>
       </div>
@@ -1357,7 +1374,7 @@ def build_service(c):
       <div class="price-item">
         <div class="txt"><h3>{name}</h3>{d}<div class="dur">{dur}</div></div>
         <div class="amt">{price}</div>
-        <div class="book"><a class="btn solid sm" href="{BOOKSY}" target="_blank" rel="noopener" data-i18n="btn_book">{P('btn_book')}</a></div>
+        <div class="book"><a class="btn solid sm" href="{BOOK}" target="_blank" rel="noopener" data-i18n="btn_book">{P('btn_book')}</a></div>
       </div>"""
 
     cname = P(f"cat_{c['slug']}_name") or c['name']
@@ -1477,7 +1494,7 @@ def build_service(c):
   <section class="pricelist">
     {rows}
     <div class="btns" style="margin-top:50px">
-      <a class="btn solid" href="{BOOKSY}" target="_blank" rel="noopener" data-i18n="svc_book_booksy">{P('svc_book_booksy')}</a>
+      <a class="btn solid" href="{BOOK}" target="_blank" rel="noopener" data-i18n="svc_book_visit">{P('svc_book_visit')}</a>
       <a class="btn ghost" href="{U()}#uslugi" data-i18n="svc_other">{P('svc_other')}</a>
     </div>
   </section>
@@ -1538,7 +1555,7 @@ def build_landing(l):
       <div class="price-item">
         <div class="txt"><h3>{name}</h3>{d}<div class="dur">{dur}</div></div>
         <div class="amt">{price}</div>
-        <div class="book"><a class="btn solid sm" href="{BOOKSY}" target="_blank" rel="noopener">Rezerwuj</a></div>
+        <div class="book"><a class="btn solid sm" href="{BOOK}" target="_blank" rel="noopener">Rezerwuj</a></div>
       </div>"""
 
     offers = []
@@ -1600,7 +1617,7 @@ def build_landing(l):
         f'<div class="faq-item"><button class="faq-q">{q}</button>'
         f'<div class="faq-a"><p>{a}</p></div></div>' for q, a in l["faq"])
 
-    i = LANDINGS.index(l)
+    i = next(k for k, o in enumerate(LANDINGS) if o["slug"] == l["slug"])
     sibs = [LANDINGS[(i + k) % len(LANDINGS)] for k in range(1, 4)]
     siblings = "".join(
         f'<a class="rel-card" href="/{o["slug"]}.html">'
@@ -1626,10 +1643,10 @@ def build_landing(l):
 
   <section class="pricelist">
     <div class="section-head reveal" style="margin-bottom:26px"><h2>Cennik — {l['h1']}</h2>
-      <p>Ceny takie same jak w Booksy · aleja Wyzwolenia 5/10, Szczecin</p></div>
+      <p>Aktualny cennik salonu · aleja Wyzwolenia 5/10, Szczecin</p></div>
     {rows}
     <div class="btns" style="margin-top:50px">
-      <a class="btn solid" href="{BOOKSY}" target="_blank" rel="noopener">Zarezerwuj wizytę</a>
+      <a class="btn solid" href="{BOOK}" target="_blank" rel="noopener">Zarezerwuj wizytę</a>
       <a class="btn ghost" href="/usluga-{cat['slug']}.html">Pełny cennik: {cat['name']}</a>
     </div>
   </section>
@@ -1716,7 +1733,7 @@ def build_master(m):
         {chips}
       </div>
       <div class="btns" style="justify-content:flex-start;padding:0;margin-top:40px">
-        <a class="btn solid" href="{BOOKSY}" target="_blank" rel="noopener" data-i18n="btn_book_visit">{P('btn_book_visit')}</a>
+        <a class="btn solid" href="{BOOK}" target="_blank" rel="noopener" data-i18n="btn_book_visit">{P('btn_book_visit')}</a>
         <a class="btn ghost" href="{U()}#zespol" data-i18n="master_all_team">{P('master_all_team')}</a>
       </div>
     </div>
@@ -1761,7 +1778,7 @@ def build_calculator():
   <div class="sum"><small><span data-i18n="calc_total">{P('calc_total')}</span> · <span id="calcCount">0</span> <span data-i18n="calc_count">{P('calc_count')}</span></small><span id="calcSum">0 zł</span></div>
   <div class="cta">
     <button class="clear" id="calcClear" data-i18n="calc_clear">{P('calc_clear')}</button>
-    <a class="btn solid sm" href="{BOOKSY}" target="_blank" rel="noopener" data-i18n="btn_book_visit">{P('btn_book_visit')}</a>
+    <a class="btn solid sm" href="{BOOK}" target="_blank" rel="noopener" data-i18n="btn_book_visit">{P('btn_book_visit')}</a>
   </div>
 </div>"""
     html += footer_html()
@@ -1823,7 +1840,7 @@ def build_readme():
     for m in MASTERS:
         lines.append(f"- `assets/mistrz-{m['slug']}.jpg` — {m['name']} ({m['role']})")
     lines.append("\n## Rezerwacja")
-    lines.append("Każdy przycisk „Rezerwuj / Zarezerwuj” prowadzi na profil Booksy salonu.")
+    lines.append("Każdy przycisk „Rezerwuj / Zarezerwuj” prowadzi na " + ("profil Booksy salonu." if BOOKSY_ON else "Instagram salonu (Booksy tymczasowo wyłączone)."))
     lines.append("\n## Uwaga")
     lines.append("Biografie mastrów to teksty startowe — możesz je edytować w `build.py` (lista MASTERS) i uruchomić `python3 build.py`.")
     return "\n".join(lines) + "\n"
@@ -1906,7 +1923,9 @@ def build_app_js():
     var ALIAS={"ламин":"lamin","ламінув":"lamin","наращ":"przedluz","нарощ":"przedluz",
       "педикюр":"pedicure","маникюр":"manicure","манікюр":"manicure","массаж":"masaz",
       "масаж":"masaz","брови":"brwi","бровей":"brwi","ресниц":"rzes","вій":"rzes",
-      "гель":"zel","гел":"zel","шрам":"blizn","рубц":"blizn"};
+      "гель":"zel","гел":"zel","шрам":"blizn","рубц":"blizn",
+      "макияж":"makijaz","макіяж":"makijaz","локон":"loki","волн":"fale","хвил":"fale",
+      "волос":"wlos"};
     function norm(s){
       s=(s||"").toLowerCase();
       try{ s=s.normalize("NFD").replace(/[̀-ͯ]/g,""); }catch(e){}
@@ -2154,14 +2173,14 @@ def build_llms_txt():
     if PHONE:
         L.append(f"- Telefon: {PHONE}")
     L.append("- Godziny otwarcia: poniedziałek – niedziela, 09:00 – 20:00")
-    L.append(f"- Ocena: {RATING}/5 ({REVIEWS_COUNT} opinii, Booksy)")
-    L.append(f"- Rezerwacja: wyłącznie online przez Booksy — {BOOKSY}")
+    L.append(f"- Ocena: {RATING}/5 ({REVIEWS_COUNT} opinii" + (", Booksy)" if BOOKSY_ON else ")"))
+    L.append(f"- Rezerwacja: wyłącznie online przez Booksy — {BOOKSY}" if BOOKSY_ON else f"- Rezerwacja: wiadomość na Instagramie — {IG}")
     L.append("- Płatność: gotówka i karta")
     L.append("- Języki obsługi: polski, ukraiński, rosyjski, angielski")
     L.append("- Udogodnienia: parking, Wi-Fi")
     L.append(f"- Strona: {SITE_URL}/")
     L.append("")
-    L.append("## Cennik (PLN, ceny zgodne z Booksy)")
+    L.append("## Cennik (PLN)")
     for c in CATEGORIES:
         L.append("")
         L.append(f"### {c['name']} — {SITE_URL}/usluga-{c['slug']}.html")
@@ -2252,6 +2271,8 @@ REMOVED_PAGES = {
     "mistrz-aryna.html": "index.html#zespol",
     "usluga-wlosy.html": "index.html#uslugi",
     "warkoczyki-szczecin.html": "index.html#uslugi",
+    "mistrz-weronika.html": "index.html#zespol",
+    "mistrz-fabian.html": "index.html#zespol",
 }
 
 

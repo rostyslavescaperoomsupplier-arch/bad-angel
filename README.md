@@ -25,19 +25,23 @@ Do czasu dodania plików w tych miejscach wyświetla się elegancki ciemny gradi
 - `assets/usluga-rzesy.jpg` — Przedłużanie rzęs
 - `assets/usluga-brwi.jpg` — Brwi i rzęsy
 - `assets/usluga-masaz.jpg` — Masaż
-- `assets/usluga-spa.jpg` — Parafina & SPA dłoni
+- `assets/usluga-spa.jpg` — SPA dłoni i stóp
 - `assets/usluga-blizny.jpg` — Blizny i rozstępy
+- `assets/usluga-makijaz.jpg` — Makijaż i włosy
 
 **Mastrzy (kafelek + portret na podstronie):**
-- `assets/mistrz-weronika.jpg` — Weronika (Manicure, pedicure, brwi, SPA i depilacja)
-- `assets/mistrz-natasha.jpg` — Natasha (Stylistka paznokci)
-- `assets/mistrz-wiktoria.jpg` — Wiktoria (Mikroneedling i blizny)
-- `assets/mistrz-fabian.jpg` — Fabian (Fizjoterapeuta, masażysta)
 - `assets/mistrz-emilia.jpg` — Emilia (Stylizacja paznokci, brwi i rzęs)
-- `assets/mistrz-elena.jpg` — Elena (Stylistka przedłużania rzęs)
+- `assets/mistrz-natasha.jpg` — Natasha (Paznokcie, brwi i rzęsy)
+- `assets/mistrz-ola.jpg` — Ola (Paznokcie, rzęsy i brwi)
+- `assets/mistrz-wiktoria-paznokcie.jpg` — Wiktoria (Stylistka paznokci)
+- `assets/mistrz-elena.jpg` — Elena (Rzęsy i brwi)
+- `assets/mistrz-julia.jpg` — Julia (Brwi i rzęsy)
+- `assets/mistrz-wiktoria.jpg` — Viktoriia (Mikroneedling i blizny)
+- `assets/mistrz-diana.jpg` — Diana (Makijaż i stylizacja włosów)
+- `assets/mistrz-oksana.jpg` — Oksana (Masaż i przedłużanie włosów)
 
 ## Rezerwacja
-Każdy przycisk „Rezerwuj / Zarezerwuj” prowadzi na profil Booksy salonu.
+Każdy przycisk „Rezerwuj / Zarezerwuj” prowadzi na Instagram salonu (Booksy tymczasowo wyłączone).
 
 ## Uwaga
 Biografie mastrów to teksty startowe — możesz je edytować w `build.py` (lista MASTERS) i uruchomić `python3 build.py`.

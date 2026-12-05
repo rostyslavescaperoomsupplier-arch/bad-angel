@@ -1,12 +1,12 @@
 {
- "reviews": 47,
+ "reviews": 86,
  "services": {
   "manicure": [
    [
     "Manicure higieniczny",
     "",
-    "1 g",
-    "110 zł"
+    "1 g 15 min",
+    "100 zł"
    ],
    [
     "Manicure hybrydowy",
@@ -15,31 +15,19 @@
     "130 zł"
    ],
    [
-    "Manicure klasyczny ze zwykłym lakierem",
-    "",
-    "30 min",
-    "110 zł"
-   ],
-   [
-    "Manicure metodą suchą",
-    "",
-    "1 g",
-    "110 zł"
-   ],
-   [
     "Manicure japoński",
     "Pielęgnacja odżywcza pastą i pudrem.",
-    "1 g 30 min",
-    "130 zł"
+    "1 g 15 min",
+    "100 zł"
    ],
    [
     "Manicure męski",
     "",
-    "40 min",
-    "120 zł"
+    "45 min",
+    "100 zł"
    ],
    [
-    "Manicure i pedicure dla dzieci",
+    "Manicure i pedicure dla dzieci do 12 lat",
     "",
     "1 g",
     "150 zł"
@@ -47,61 +35,49 @@
    [
     "Manicure + pedicure",
     "Pakiet: dłonie i stopy podczas jednej wizyty.",
-    "3 g",
+    "4 g",
     "280 zł"
    ],
    [
-    "Odnowa żelowa",
-    "Skórki, utwardzenie żelowe, lakier hybrydowy.",
-    "2 g",
-    "150 zł"
-   ],
-   [
-    "Paznokcie żelowe długość 1-2",
+    "Odnowa żelowa 1-2",
     "",
     "2 g",
     "150 zł"
    ],
    [
-    "Paznokcie żelowe długość 2-3",
+    "Odnowa żelowa 3-4",
     "",
     "2 g",
-    "170 zł"
+    "160 zł"
    ],
    [
-    "Paznokcie żelowe długość 3-4",
+    "Przedłużanie paznokci długość 1-2",
     "",
     "2 g",
-    "180 zł"
-   ],
-   [
-    "Paznokcie żelowe długość 8-9",
-    "",
-    "2 g",
-    "190 zł"
-   ],
-   [
-    "Przedłużanie paznokci 1-2 (dual formy)",
-    "",
-    "2 g 30 min",
-    "150 zł"
+    "160 zł"
    ],
    [
     "Przedłużanie paznokci 2-3 (dual formy)",
     "",
-    "2 g 30 min",
+    "2 g 15 min",
     "170 zł"
    ],
    [
     "Przedłużanie paznokci 3-4 (dual formy)",
     "",
     "2 g 30 min",
-    "170 zł"
+    "180 zł"
    ],
    [
-    "Przedłużanie paznokci 8-9 (dual formy)",
+    "Przedłużanie paznokci długość 4-5",
     "",
     "2 g 30 min",
+    "190 zł"
+   ],
+   [
+    "Przedłużanie paznokci długość 8-9",
+    "",
+    "3 g",
     "200 zł"
    ],
    [
@@ -121,18 +97,6 @@
     "",
     "30 min",
     "50 zł"
-   ],
-   [
-    "Zwykły lakier lub odżywka",
-    "Dodatek do usługi.",
-    "10 min",
-    "10 zł"
-   ],
-   [
-    "Frencz",
-    "Dodatek do usługi.",
-    "15 min",
-    "20 zł"
    ]
   ],
   "pedicure": [
@@ -143,22 +107,22 @@
     "110 zł"
    ],
    [
+    "Pedicure ze zwykłym lakierem",
+    "",
+    "1 g",
+    "120 zł"
+   ],
+   [
     "Pedicure hybrydowy (bez stopy)",
     "",
-    "2 g",
+    "1 g",
     "150 zł"
    ],
    [
     "Pedicure hybrydowy + stopy",
     "",
-    "2 g 30 min",
+    "1 g 40 min",
     "170 zł"
-   ],
-   [
-    "Pedicure ze zwykłym lakierem",
-    "",
-    "1 g 30 min",
-    "120 zł"
    ],
    [
     "Pedicure męski",
@@ -178,31 +142,43 @@
     "Przedłużanie rzęs 1:2",
     "",
     "2 g",
-    "160 zł"
+    "150 zł"
    ],
    [
     "Przedłużanie rzęs 1:3",
     "",
     "2 g",
-    "170 zł"
+    "160 zł"
    ],
    [
     "Przedłużanie rzęs 4:1",
     "",
     "2 g 30 min",
-    "180 zł"
+    "160 zł"
    ],
    [
     "Przedłużanie rzęs 5:1",
     "Maksymalna objętość.",
     "2 g",
-    "190 zł"
+    "170 zł"
+   ],
+   [
+    "Przedłużanie rzęs 1:6",
+    "",
+    "2 g",
+    "180 zł"
    ],
    [
     "Uzupełnienie rzęs (do 3 tygodni)",
     "",
     "1 g",
     "150 zł"
+   ],
+   [
+    "Ściągnięcie rzęs po innej stylistce",
+    "",
+    "30 min",
+    "40 zł"
    ]
   ],
   "brwi": [
@@ -213,16 +189,16 @@
     "50 zł"
    ],
    [
-    "Regulacja brwi damska (wosk, geometria + farba)",
+    "Koloryzacja brwi",
     "",
     "1 g",
-    "100 zł"
+    "50 zł"
    ],
    [
-    "Korekta brwi (bez farbowania)",
+    "Koloryzacja rzęs",
     "",
     "30 min",
-    "60 zł"
+    "50 zł"
    ],
    [
     "Laminacja brwi + botox",
@@ -231,78 +207,42 @@
     "100 zł"
    ],
    [
-    "Laminacja brwi + botox + koloryzacja",
-    "",
-    "1 g",
-    "180 zł"
-   ],
-   [
     "Laminacja rzęs + botox",
     "",
     "40 min",
-    "160 zł"
+    "120 zł"
    ],
    [
-    "Laminacja rzęs + farbowanie + botox",
+    "Koloryzacja brwi + regulacja + botox",
     "",
     "1 g",
-    "180 zł"
+    "120 zł"
+   ],
+   [
+    "Koloryzacja brwi + laminacja + regulacja",
+    "",
+    "1 g",
+    "130 zł"
+   ],
+   [
+    "Koloryzacja rzęs + laminacja + botox",
+    "",
+    "1 g",
+    "140 zł"
    ],
    [
     "Laminacja rzęs + laminacja brwi",
     "Pakiet: oba zabiegi podczas jednej wizyty.",
-    "1 g 30 min",
-    "320 zł"
+    "2 g",
+    "200 zł"
    ]
   ],
   "masaz": [
    [
-    "Masaż kręgosłupa – mężczyźni",
-    "",
-    "45 min",
-    "150 zł"
-   ],
-   [
-    "Masaż klasyczny całego ciała",
+    "Masaż relaksacyjny całego ciała",
     "",
     "1 g 30 min",
     "200 zł"
-   ],
-   [
-    "Masaż relaksacyjny całego ciała – kobiety",
-    "",
-    "2 g",
-    "300 zł"
-   ],
-   [
-    "Masaż relaksacyjny całego ciała",
-    "",
-    "1 g",
-    "180 zł"
-   ],
-   [
-    "Masaż rąk",
-    "",
-    "30 min",
-    "50 zł"
-   ],
-   [
-    "Masaż stóp",
-    "",
-    "30 min",
-    "50 zł"
-   ],
-   [
-    "Masaż klasyczny pleców i karku",
-    "",
-    "30 min",
-    "50 zł"
-   ],
-   [
-    "Kobido + masaż transbukalny",
-    "",
-    "1 g 15 min",
-    "220 zł"
    ],
    [
     "Masaż relaksacyjny pleców i nóg – tył ciała",
@@ -311,16 +251,42 @@
     "140 zł"
    ],
    [
-    "Kobido – japoński liftingujący masaż twarzy",
-    "",
-    "1 g",
-    "150 zł"
-   ],
-   [
-    "Masaż relaksacyjny pleców i karku",
+    "Masaż relaksacyjny pleców, szyi i karku",
     "",
     "45 min",
-    "140 zł"
+    "120 zł"
+   ],
+   [
+    "Masaż relaksacyjny nóg i stóp",
+    "",
+    "45 min",
+    "100 zł"
+   ],
+   [
+    "Masaż relaksacyjny stóp",
+    "",
+    "30 min",
+    "70 zł"
+   ],
+   [
+    "Masaż relaksacyjny rąk",
+    "",
+    "30 min",
+    "70 zł"
+   ]
+  ],
+  "spa": [
+   [
+    "Spa dla rąk",
+    "Rytuał pielęgnacyjny dłoni.",
+    "30 min",
+    "100 zł"
+   ],
+   [
+    "Spa dla nóg",
+    "Rytuał pielęgnacyjny stóp.",
+    "30 min",
+    "100 zł"
    ]
   ],
   "blizny": [
@@ -329,6 +295,12 @@
     "Bezpłatna konsultacja przed zabiegiem.",
     "30 min",
     "Darmowa"
+   ],
+   [
+    "Microneedling twarzy",
+    "",
+    "45 min",
+    "od 189 zł"
    ],
    [
     "Redukcja blizn do 5 cm",
@@ -433,33 +405,57 @@
     "249 zł"
    ]
   ],
-  "spa": [
+  "makijaz": [
    [
-    "Spa dla rąk",
-    "Rytuał pielęgnacyjny dłoni.",
-    "3 g",
-    "100 zł"
-   ],
-   [
-    "SPA dla rąk (zimowa parafina)",
-    "Regenerująca kąpiel parafinowa.",
+    "Makijaż dzienny",
+    "",
     "1 g",
-    "100 zł"
+    "200 zł"
    ],
    [
-    "Spa dla nóg",
-    "Rytuał pielęgnacyjny stóp.",
-    "30 min",
-    "100 zł"
+    "Makijaż okolicznościowy",
+    "",
+    "1 g 30 min",
+    "230 zł"
+   ],
+   [
+    "Makijaż ślubny",
+    "",
+    "1 g 30 min",
+    "250 zł"
+   ],
+   [
+    "Loki/fale",
+    "",
+    "1 g 10 min",
+    "od 120 zł"
+   ],
+   [
+    "Makijaż + loki/fale",
+    "",
+    "2 g 30 min",
+    "350 zł"
+   ],
+   [
+    "Przedłużanie naturalnych włosów",
+    "",
+    "6 g",
+    "600 zł"
+   ],
+   [
+    "Przedłużanie bio proteinowych włosów",
+    "",
+    "5 g",
+    "900 zł"
    ]
   ]
  },
  "masters": [
   {
-   "slug": "weronika",
-   "name": "Weronika",
-   "gen": "Weroniki",
-   "role": "Manicure, pedicure, brwi, SPA i depilacja",
+   "slug": "emilia",
+   "name": "Emilia",
+   "gen": "Emilii",
+   "role": "Stylizacja paznokci, brwi i rzęs",
    "serves": [
     "manicure",
     "pedicure",
@@ -467,26 +463,85 @@
     "spa"
    ],
    "bio": [
-    "Mistrzyni manicure i pedicure oraz stylistka brwi. Stawia na estetyczny, naturalny efekt i komfort podczas każdej wizyty. Wykonuje także zabiegi SPA dłoni i depilację.",
-    "Manicure i pedicure wykonuje od dwóch lat, a od roku zajmuje się laminacją i koloryzacją brwi — z dbałością o detal i kondycję włosków.",
-    "Do każdej klientki podchodzi indywidualnie, dobierając pielęgnację i stylizację do jej potrzeb."
-   ]
+    "Stylistka paznokci, brwi i rzęs z ponad 16-letnim doświadczeniem w branży beauty — od 2009 roku pracowała w jednym ze szczecińskich salonów kosmetycznych. Jest też absolwentką Państwowego Liceum Sztuk Plastycznych, co widać w precyzji i wyczuciu koloru w jej stylizacjach.",
+    "Wykonuje manicure i pedicure hybrydowy oraz klasyczny (damski i męski), żelowanie na formie i odnowę żelu. Zdobi paznokcie techniką french, ombre i „kocie oko”, maluje też wzory na życzenie. Skórki opracowuje bezpiecznie i bezboleśnie.",
+    "Zajmuje się również regulacją brwi i koloryzacją henną oraz przedłużaniem i zagęszczaniem rzęs. Dba o sterylność narzędzi i chętnie doradzi, jak zadbać o paznokcie między wizytami."
+   ],
+   "works": "em-"
   },
   {
    "slug": "natasha",
    "name": "Natasha",
    "gen": "Natashy",
-   "role": "Stylistka paznokci",
+   "role": "Paznokcie, brwi i rzęsy",
    "serves": [
     "manicure",
-    "pedicure"
+    "pedicure",
+    "brwi",
+    "spa"
    ],
    "bio": []
   },
   {
-   "slug": "wiktoria",
+   "slug": "ola",
+   "name": "Ola",
+   "gen": "Oli",
+   "role": "Paznokcie, rzęsy i brwi",
+   "serves": [
+    "manicure",
+    "pedicure",
+    "rzesy",
+    "brwi",
+    "spa"
+   ],
+   "bio": [
+    "Aleksandra, dla klientek Ola. Z wykształcenia technik usług kosmetycznych, stylizacją paznokci zajmuje się od 2007 roku i ma za sobą liczne szkolenia z branży beauty.",
+    "Wykonuje manicure i pedicure hybrydowy oraz klasyczny, żelowanie naturalnej płytki i rekonstrukcję paznokci. Przedłuża rzęsy metodą 1:1 i objętościową, robi też hennę i regulację brwi."
+   ]
+  },
+  {
+   "slug": "wiktoria-paznokcie",
    "name": "Wiktoria",
    "gen": "Wiktorii",
+   "role": "Stylistka paznokci",
+   "serves": [
+    "manicure",
+    "pedicure",
+    "spa"
+   ],
+   "bio": [
+    "Stylizacją paznokci zajmuje się od 2014 roku. Wykonuje manicure, przedłużanie paznokci, zdobienia oraz pedicure."
+   ]
+  },
+  {
+   "slug": "elena",
+   "name": "Elena",
+   "gen": "Eleny",
+   "role": "Rzęsy i brwi",
+   "serves": [
+    "rzesy",
+    "brwi"
+   ],
+   "bio": []
+  },
+  {
+   "slug": "julia",
+   "name": "Julia",
+   "gen": "Julii",
+   "role": "Brwi i rzęsy",
+   "serves": [
+    "brwi",
+    "rzesy"
+   ],
+   "bio": [
+    "Specjalizuje się w naturalnej stylizacji brwi oraz przedłużaniu i laminacji rzęs. Kształt i efekt dobiera indywidualnie do rysów twarzy, dbając o zdrowie naturalnych włosków.",
+    "Stawia na precyzję, sterylność i spokojną atmosferę podczas wizyty."
+   ]
+  },
+  {
+   "slug": "wiktoria",
+   "name": "Viktoriia",
+   "gen": "Viktorii",
    "role": "Mikroneedling i blizny",
    "serves": [
     "blizny"
@@ -498,43 +553,26 @@
    ]
   },
   {
-   "slug": "fabian",
-   "name": "Fabian",
-   "gen": "Fabian",
-   "role": "Fizjoterapeuta, masażysta",
+   "slug": "diana",
+   "name": "Diana",
+   "gen": "Diany",
+   "role": "Makijaż i stylizacja włosów",
    "serves": [
-    "masaz"
+    "makijaz"
    ],
    "bio": []
   },
   {
-   "slug": "emilia",
-   "name": "Emilia",
-   "gen": "Emilii",
-   "role": "Stylizacja paznokci, brwi i rzęs",
+   "slug": "oksana",
+   "name": "Oksana",
+   "gen": "Oksany",
+   "role": "Masaż i przedłużanie włosów",
    "serves": [
-    "manicure",
-    "pedicure",
-    "brwi",
-    "rzesy"
-   ],
-   "bio": [
-    "Stylistka paznokci, brwi i rzęs z ponad 16-letnim doświadczeniem w branży beauty — od 2009 roku pracowała w jednym ze szczecińskich salonów kosmetycznych. Jest też absolwentką Państwowego Liceum Sztuk Plastycznych, co widać w precyzji i wyczuciu koloru w jej stylizacjach.",
-    "Wykonuje manicure i pedicure hybrydowy oraz klasyczny (damski i męski), żelowanie na formie i odnowę żelu. Zdobi paznokcie techniką french, ombre i „kocie oko”, maluje też wzory na życzenie. Skórki opracowuje bezpiecznie i bezboleśnie.",
-    "Zajmuje się również regulacją brwi i koloryzacją henną oraz przedłużaniem i zagęszczaniem rzęs. Dba o sterylność narzędzi i chętnie doradzi, jak zadbać o paznokcie między wizytami."
-   ],
-   "works": "em-"
-  },
-  {
-   "slug": "elena",
-   "name": "Elena",
-   "gen": "Eleny",
-   "role": "Stylistka przedłużania rzęs",
-   "serves": [
-    "rzesy"
+    "masaz",
+    "makijaz"
    ],
    "bio": []
   }
  ],
- "rating": "4.6"
+ "rating": "4.7"
 }

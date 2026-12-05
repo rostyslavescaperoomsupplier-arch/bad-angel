@@ -15,7 +15,7 @@ UI = {
  "nav_contact":  {"pl":"Kontakt","uk":"Контакти","ru":"Контакты","en":"Contact"},
  "rel_title":    {"pl":"Zobacz też","uk":"Дивіться також","ru":"Смотрите также","en":"See also"},
  "btn_book":     {"pl":"Rezerwuj","uk":"Записатися","ru":"Записаться","en":"Book now"},
- "book_online":  {"pl":"Rezerwacja online →","uk":"Онлайн-запис →","ru":"Онлайн-запись →","en":"Book online →"},
+ "book_online":  {"pl":"Zapisz się przez Instagram →","uk":"Запис через Instagram →","ru":"Запись через Instagram →","en":"Book via Instagram →"},
  "hero_eyebrow": {"pl":"Salon Urody · Szczecin","uk":"Салон краси · Щецін","ru":"Салон красоты · Щецин","en":"Beauty Salon · Szczecin"},
  # --- SEO: tytuly i opisy stron (jezyk glowny = polski, reszta ma wlasne URL-e) ---
  "seo_home_title":{"pl":"Salon Urody BAD ANGEL Szczecin — manicure, pedicure, rzęsy, brwi, masaż",
@@ -39,16 +39,16 @@ UI = {
    "ru":"Калькулятор ориентировочных цен услуг салона красоты BAD ANGEL в Щецине.",
    "en":"Estimated price calculator for BAD ANGEL beauty salon services in Szczecin."},
  "seo_in_szczecin":{"pl":"w Szczecinie","uk":"у Щеціні","ru":"в Щецине","en":"in Szczecin"},
- "seo_booksy":{"pl":"Rezerwacja online przez Booksy.","uk":"Онлайн-запис через Booksy.",
-   "ru":"Онлайн-запись через Booksy.","en":"Book online via Booksy."},
+ "seo_booksy":{"pl":"Zapisy przez wiadomość na Instagramie.","uk":"Запис через повідомлення в Instagram.",
+   "ru":"Запись через сообщение в Instagram.","en":"Book with a message on Instagram."},
  # --- wyszukiwarka cennika ---
  "search_label":{"pl":"Szukaj usługi","uk":"Пошук послуги","ru":"Поиск услуги","en":"Search services"},
  "search_ph":{"pl":"Szukaj: manicure, rzęsy, masaż…","uk":"Пошук: манікюр, вії, масаж…",
    "ru":"Поиск: маникюр, ресницы, массаж…","en":"Search: manicure, lashes, massage…"},
- "search_hint":{"pl":"Nazwy usług są po polsku, tak jak w cenniku i w Booksy. Kategorię znajdziesz w swoim języku.",
-   "uk":"Назви послуг польською — як у прайсі та в Booksy. Категорію знайдете своєю мовою.",
-   "ru":"Названия услуг на польском — как в прайсе и в Booksy. Категорию найдёте на своём языке.",
-   "en":"Service names are in Polish, as in the price list and on Booksy. Categories match your language."},
+ "search_hint":{"pl":"Nazwy usług są po polsku, tak jak w cenniku. Kategorię znajdziesz w swoim języku.",
+   "uk":"Назви послуг польською — як у прайсі. Категорію знайдете своєю мовою.",
+   "ru":"Названия услуг на польском — как в прайсе. Категорию найдёте на своём языке.",
+   "en":"Service names are in Polish, as in the price list. Categories match your language."},
  "search_none":{"pl":"Brak wyników","uk":"Нічого не знайдено","ru":"Ничего не найдено","en":"No results"},
  "ba_handle_label":{"pl":"Przesuń, aby porównać","uk":"Перетягніть, щоб порівняти",
    "ru":"Потяните, чтобы сравнить","en":"Drag to compare"},
@@ -80,8 +80,8 @@ UI = {
    "ru":"Мастера с увлечённостью и индивидуальным подходом к каждому визиту.",
    "en":"Specialists with passion and an individual approach to every visit."},
  "sec_reviews_title":{"pl":"Opinie klientów","uk":"Відгуки клієнтів","ru":"Отзывы клиентов","en":"Client reviews"},
- "sec_reviews_sub":{"pl":"{RATING} na podstawie {REVIEWS} opinii w Booksy","uk":"{RATING} на основі {REVIEWS} відгуків у Booksy",
-   "ru":"{RATING} на основе {REVIEWS} отзывов в Booksy","en":"{RATING} based on {REVIEWS} reviews on Booksy"},
+ "sec_reviews_sub":{"pl":"{RATING} na podstawie {REVIEWS} opinii","uk":"{RATING} на основі {REVIEWS} відгуків",
+   "ru":"{RATING} на основе {REVIEWS} отзывов","en":"{RATING} based on {REVIEWS} reviews"},
  "all_reviews":{"pl":"Wszystkie opinie","uk":"Всі відгуки","ru":"Все отзывы","en":"All reviews"},
  "sec_contact_title":{"pl":"Odwiedź nas","uk":"Завітайте до нас","ru":"Посетите нас","en":"Visit us"},
  "sec_contact_sub":{"pl":"Zapraszamy do serca Szczecina.","uk":"Запрошуємо в серце Щеціна.","ru":"Приглашаем в сердце Щецина.","en":"Welcome to the heart of Szczecin."},
@@ -98,11 +98,11 @@ UI = {
    "uk":"Парковка · Wi-Fi · Оплата карткою · Програма лояльності · Дружньо до дітей",
    "ru":"Парковка · Wi-Fi · Оплата картой · Программа лояльности · Можно с детьми",
    "en":"Parking · Wi-Fi · Card payment · Loyalty program · Kid-friendly"},
- "contact_book":{"pl":"Rezerwacja online","uk":"Онлайн-запис","ru":"Онлайн-запись","en":"Book online"},
+ "contact_book":{"pl":"Napisz na Instagramie","uk":"Написати в Instagram","ru":"Написать в Instagram","en":"Message us on Instagram"},
  "card_cta":{"pl":"Zobacz i rezerwuj →","uk":"Переглянути і записатися →","ru":"Посмотреть и записаться →","en":"View & book →"},
  "unit_uslug":{"pl":"usług","uk":"послуг","ru":"услуг","en":"services"},
  "crumb_home":{"pl":"Strona główna","uk":"Головна","ru":"Главная","en":"Home"},
- "svc_book_booksy":{"pl":"Zarezerwuj na Booksy","uk":"Записатися на Booksy","ru":"Записаться на Booksy","en":"Book on Booksy"},
+ "svc_book_visit":{"pl":"Zarezerwuj wizytę","uk":"Записатися на візит","ru":"Записаться на визит","en":"Book a visit"},
  "svc_other":{"pl":"Inne usługi","uk":"Інші послуги","ru":"Другие услуги","en":"Other services"},
  "gallery_title":{"pl":"Nasze prace","uk":"Наші роботи","ru":"Наши работы","en":"Our work"},
  "gallery_photos":{"pl":"zdjęć z naszego salonu","uk":"фото з нашого салону","ru":"фото из нашего салона","en":"photos from our salon"},
@@ -120,10 +120,10 @@ UI = {
  "gift_btn":{"pl":"Zobacz karty","uk":"Переглянути картки","ru":"Смотреть карты","en":"View cards"},
  "faq_title":{"pl":"Częste pytania","uk":"Часті питання","ru":"Частые вопросы","en":"FAQ"},
  "faq_q0":{"pl":"Jak umówić wizytę?","uk":"Як записатися на візит?","ru":"Как записаться на визит?","en":"How do I book a visit?"},
- "faq_a0":{"pl":"Rezerwacja odbywa się online przez Booksy — kliknij „Rezerwuj”, wybierz usługę, termin i specjalistkę.",
-   "uk":"Запис відбувається онлайн через Booksy — натисніть «Записатися», оберіть послугу, час і майстриню.",
-   "ru":"Запись происходит онлайн через Booksy — нажмите «Записаться», выберите услугу, время и мастера.",
-   "en":"Booking is done online via Booksy — click “Book”, choose a service, time and specialist."},
+ "faq_a0":{"pl":"Napisz do nas na Instagramie — kliknij „Rezerwuj”, podaj usługę i dogodny termin, a odpiszemy z wolnymi godzinami.",
+   "uk":"Напишіть нам в Instagram — натисніть «Записатися», вкажіть послугу та зручний час, і ми відповімо з вільними годинами.",
+   "ru":"Напишите нам в Instagram — нажмите «Записаться», укажите услугу и удобное время, и мы ответим со свободными часами.",
+   "en":"Message us on Instagram — click “Book”, tell us the service and a time that suits you, and we will reply with free slots."},
  "faq_q1":{"pl":"Czy muszę umawiać się wcześniej?","uk":"Чи потрібен попередній запис?","ru":"Нужна ли предварительная запись?","en":"Do I need to book in advance?"},
  "faq_a1":{"pl":"Tak, pracujemy wyłącznie po wcześniejszej rezerwacji. Nowych klientów obowiązuje konsultacja.",
    "uk":"Так, ми працюємо лише за попереднім записом. Для нових клієнтів обов'язкова консультація.",
@@ -185,10 +185,10 @@ CAT = {
    "name":{"pl":"Manicure","uk":"Манікюр","ru":"Маникюр","en":"Manicure"},
    "tag":{"pl":"Dłonie","uk":"Руки","ru":"Руки","en":"Hands"},
    "lead":{"pl":"Precyzyjne dłonie na każdą okazję","uk":"Доглянуті руки на будь-яку нагоду","ru":"Ухоженные руки на любой случай","en":"Flawless hands for any occasion"},
-   "intro":{"pl":"Manicure klasyczny, hybrydowy i japoński oraz przedłużanie żelem w każdej długości. Dbałość o skórki, trwałość koloru i wykończenie dopracowane w detalu.",
-     "uk":"Класичний, гібридний та японський манікюр, а також нарощування гелем будь-якої довжини. Догляд за кутикулою, стійкість кольору та бездоганне оздоблення.",
-     "ru":"Классический, гибридный и японский маникюр, а также наращивание гелем любой длины. Уход за кутикулой, стойкость цвета и безупречное покрытие.",
-     "en":"Classic, hybrid and Japanese manicure plus gel extensions in any length. Cuticle care, lasting colour and a flawless finish."}},
+   "intro":{"pl":"Manicure higieniczny, hybrydowy i japoński, odnowa żelowa oraz przedłużanie paznokci w każdej długości. Dbałość o skórki, trwałość koloru i wykończenie dopracowane w detalu.",
+     "uk":"Гігієнічний, гібридний і японський манікюр, корекція гелю та нарощування нігтів будь-якої довжини. Увага до кутикули, стійкість кольору й ретельне завершення.",
+     "ru":"Гигиенический, гибридный и японский маникюр, коррекция геля и наращивание ногтей любой длины. Внимание к кутикуле, стойкость цвета и тщательная отделка.",
+     "en":"Hygienic, gel and Japanese manicure, gel refills and nail extensions in any length. Careful cuticle work, lasting colour and a detailed finish."}},
  "pedicure":{
    "name":{"pl":"Pedicure","uk":"Педикюр","ru":"Педикюр","en":"Pedicure"},
    "tag":{"pl":"Stopy","uk":"Стопи","ru":"Стопы","en":"Feet"},
@@ -201,34 +201,34 @@ CAT = {
    "name":{"pl":"Przedłużanie rzęs","uk":"Нарощування вій","ru":"Наращивание ресниц","en":"Lash extensions"},
    "tag":{"pl":"Spojrzenie","uk":"Погляд","ru":"Взгляд","en":"The gaze"},
    "lead":{"pl":"Spojrzenie, które przyciąga uwagę","uk":"Погляд, що привертає увагу","ru":"Взгляд, который притягивает","en":"A gaze that draws attention"},
-   "intro":{"pl":"Przedłużanie rzęs w objętościach od 1:1 do 5:1. Naturalny lub wyrazisty efekt dobrany do kształtu oka.",
-     "uk":"Нарощування вій в об'ємах від 1:1 до 5:1. Натуральний або виразний ефект під форму ока.",
-     "ru":"Наращивание ресниц в объёмах от 1:1 до 5:1. Натуральный или выразительный эффект под форму глаза.",
-     "en":"Lash extensions in volumes from 1:1 to 5:1. A natural or bold effect tailored to your eye shape."}},
+   "intro":{"pl":"Przedłużanie rzęs w objętościach od 1:1 do 1:6. Naturalny lub wyrazisty efekt dobrany do kształtu oka.",
+     "uk":"Нарощування вій в об'ємах від 1:1 до 1:6. Натуральний або виразний ефект під форму ока.",
+     "ru":"Наращивание ресниц в объёмах от 1:1 до 1:6. Натуральный или выразительный эффект под форму глаза.",
+     "en":"Lash extensions in volumes from 1:1 to 1:6. A natural or bold effect matched to the shape of your eye."}},
  "brwi":{
    "name":{"pl":"Brwi i rzęsy","uk":"Брови та вії","ru":"Брови и ресницы","en":"Brows & lashes"},
    "tag":{"pl":"Brwi & Laminacja","uk":"Брови та ламінування","ru":"Брови и ламинирование","en":"Brows & lamination"},
    "lead":{"pl":"Naturalna oprawa oka","uk":"Природне обрамлення ока","ru":"Естественное обрамление глаз","en":"A natural frame for the eyes"},
-   "intro":{"pl":"Regulacja, geometria i koloryzacja brwi henną pudrową oraz laminacja z botoksem. Podkreślamy urodę, dbając o kondycję włosków.",
-     "uk":"Корекція, геометрія та фарбування брів пудровою хною, а також ламінування з ботоксом. Підкреслюємо красу, дбаючи про волоски.",
-     "ru":"Коррекция, геометрия и окрашивание бровей пудровой хной, а также ламинирование с ботоксом. Подчёркиваем красоту, заботясь о волосках.",
-     "en":"Brow shaping, geometry and powder-henna tint plus lamination with botox. We enhance your beauty while caring for every hair."}},
+   "intro":{"pl":"Regulacja i koloryzacja brwi i rzęs oraz laminacja z botoksem. Podkreślamy urodę, dbając o kondycję włosków.",
+     "uk":"Корекція та фарбування брів і вій, ламінування з ботоксом. Підкреслюємо красу, дбаючи про стан волосків.",
+     "ru":"Коррекция и окрашивание бровей и ресниц, ламинирование с ботоксом. Подчёркиваем красоту, заботясь о состоянии волосков.",
+     "en":"Brow and lash shaping and tinting, plus lamination with botox. We enhance your look while caring for the hairs."}},
  "masaz":{
    "name":{"pl":"Masaż","uk":"Масаж","ru":"Массаж","en":"Massage"},
    "tag":{"pl":"Ciało & Relaks","uk":"Тіло та релакс","ru":"Тело и релакс","en":"Body & relax"},
    "lead":{"pl":"Chwila wytchnienia dla ciała","uk":"Мить відпочинку для тіла","ru":"Минута отдыха для тела","en":"A moment of respite for the body"},
-   "intro":{"pl":"Masaże relaksacyjne, lecznicze i pielęgnacyjne. Od kręgosłupa po twarz, dopasowane do Twoich potrzeb.",
-     "uk":"Розслаблюючі, лікувальні та доглядові масажі. Від спини до обличчя, підібрані під ваші потреби.",
-     "ru":"Расслабляющие, лечебные и уходовые массажи. От спины до лица, подобранные под ваши потребности.",
-     "en":"Relaxing, therapeutic and care massages. From the back to the face, tailored to your needs."}},
+   "intro":{"pl":"Masaże relaksacyjne całego ciała, pleców, karku, nóg, stóp i dłoni. Od pół godziny do półtorej, dopasowane do Twoich potrzeb.",
+     "uk":"Розслаблюючий масаж усього тіла, спини, шиї, ніг, стоп і рук. Від пів години до півтори, під ваші потреби.",
+     "ru":"Расслабляющий массаж всего тела, спины, шеи, ног, стоп и рук. От получаса до полутора, под ваши потребности.",
+     "en":"Relaxing massage for the whole body, back, neck, legs, feet and hands. From half an hour to ninety minutes, tailored to you."}},
  "spa":{
-   "name":{"pl":"Parafina & SPA dłoni","uk":"Парафін та SPA для рук","ru":"Парафин и SPA для рук","en":"Paraffin & hand SPA"},
+   "name":{"pl":"SPA dłoni i stóp","uk":"SPA для рук і стоп","ru":"SPA для рук и стоп","en":"Hand & foot SPA"},
    "tag":{"pl":"Pielęgnacja","uk":"Догляд","ru":"Уход","en":"Care"},
-   "lead":{"pl":"Regeneracja dla zmęczonych dłoni","uk":"Відновлення для втомлених рук","ru":"Восстановление для уставших рук","en":"Renewal for tired hands"},
-   "intro":{"pl":"Zabiegi parafinowe i SPA głęboko nawilżają, wygładzają i poprawiają krążenie. Idealne dla suchej, zmęczonej skóry dłoni.",
-     "uk":"Парафінові та SPA-процедури глибоко зволожують, розгладжують і покращують кровообіг. Ідеально для сухої, втомленої шкіри рук.",
-     "ru":"Парафиновые и SPA-процедуры глубоко увлажняют, разглаживают и улучшают кровообращение. Идеально для сухой, уставшей кожи рук.",
-     "en":"Paraffin and SPA treatments deeply moisturise, smooth and improve circulation. Ideal for dry, tired skin on the hands."}},
+   "lead":{"pl":"Regeneracja dla zmęczonych dłoni i stóp","uk":"Відновлення для втомлених рук і стоп","ru":"Восстановление для уставших рук и стоп","en":"Renewal for tired hands and feet"},
+   "intro":{"pl":"Półgodzinny rytuał SPA nawilża i wygładza skórę dłoni lub stóp. Dobrze łączy się z manicure albo pedicure podczas jednej wizyty.",
+     "uk":"Півгодинний SPA-ритуал зволожує та розгладжує шкіру рук або стоп. Добре поєднується з манікюром чи педикюром за один візит.",
+     "ru":"Получасовой SPA-ритуал увлажняет и разглаживает кожу рук или стоп. Хорошо сочетается с маникюром или педикюром за один визит.",
+     "en":"A half-hour SPA ritual that moisturises and smooths the skin of the hands or feet. Pairs well with a manicure or pedicure in one visit."}},
  "blizny":{
    "name":{"pl":"Blizny i rozstępy","uk":"Шрами та розтяжки","ru":"Шрамы и растяжки","en":"Scars & stretch marks"},
    "tag":{"pl":"Zabiegi specjalne","uk":"Спеціальні процедури","ru":"Специальные процедуры","en":"Special treatments"},
@@ -237,25 +237,18 @@ CAT = {
      "uk":"Професійна редукція шрамів і розтяжок. Помітний ефект вже після першої процедури, підбирається індивідуально.",
      "ru":"Профессиональная редукция шрамов и растяжек. Заметный эффект уже после первой процедуры, подбирается индивидуально.",
      "en":"Professional scar and stretch-mark reduction. Visible results after the first session, tailored individually."}},
+ "makijaz":{
+   "name":{"pl":"Makijaż i włosy","uk":"Макіяж і волосся","ru":"Макияж и волосы","en":"Make-up & hair"},
+   "tag":{"pl":"Stylizacja","uk":"Стилізація","ru":"Стилизация","en":"Styling"},
+   "lead":{"pl":"Gotowa na swoje wydarzenie","uk":"Готова до своєї події","ru":"Готова к своему событию","en":"Ready for your occasion"},
+   "intro":{"pl":"Makijaż dzienny, okolicznościowy i ślubny, loki i fale oraz przedłużanie włosów naturalnych i bio proteinowych.",
+     "uk":"Денний, святковий і весільний макіяж, локони та хвилі, а також нарощування натурального та біопротеїнового волосся.",
+     "ru":"Дневной, вечерний и свадебный макияж, локоны и волны, а также наращивание натуральных и биопротеиновых волос.",
+     "en":"Day, occasion and bridal make-up, curls and waves, plus natural and bio-protein hair extensions."}}
 }
 
 # ---- mastrzy: role + bio ----
 MASTER = {
- "weronika":{
-   "role":{"pl":"Manicure, pedicure, brwi, SPA i depilacja","uk":"Манікюр, педикюр, брови, SPA та депіляція","ru":"Маникюр, педикюр, брови, SPA и депиляция","en":"Manicure, pedicure, brows, SPA & waxing"},
-   "bio":[
-     {"pl":"Mistrzyni manicure i pedicure oraz stylistka brwi. Stawia na estetyczny, naturalny efekt i komfort podczas każdej wizyty. Wykonuje także zabiegi SPA dłoni i depilację.",
-      "uk":"Майстриня манікюру та педикюру, а також бровист. Робить ставку на естетичний, природний ефект і комфорт під час кожного візиту. Також виконує SPA-догляд за руками та депіляцію.",
-      "ru":"Мастер маникюра и педикюра, а также бровист. Делает ставку на эстетичный, естественный эффект и комфорт во время каждого визита. Также выполняет SPA-уход за руками и депиляцию.",
-      "en":"A master of manicure and pedicure and a brow artist. She focuses on an elegant, natural effect and comfort during every visit. She also offers hand SPA treatments and waxing."},
-     {"pl":"Manicure i pedicure wykonuje od dwóch lat, a od roku zajmuje się laminacją i koloryzacją brwi — z dbałością o detal i kondycję włosków.",
-      "uk":"Манікюр і педикюр виконує два роки, а рік займається ламінуванням і фарбуванням брів — з увагою до деталей і стану волосків.",
-      "ru":"Маникюр и педикюр выполняет два года, а год занимается ламинированием и окрашиванием бровей — с вниманием к деталям и состоянию волосков.",
-      "en":"She has been doing manicure and pedicure for two years, and for a year has offered brow lamination and tinting — with care for detail and hair condition."},
-     {"pl":"Do każdej klientki podchodzi indywidualnie, dobierając pielęgnację i stylizację do jej potrzeb.",
-      "uk":"До кожної клієнтки підходить індивідуально, підбираючи догляд і стилізацію під її потреби.",
-      "ru":"К каждой клиентке подходит индивидуально, подбирая уход и стилизацию под её потребности.",
-      "en":"She approaches every client individually, tailoring care and styling to her needs."}]},
  "wiktoria":{
    "role":{"pl":"Mikroneedling i blizny","uk":"Мікронідлінг і шрами","ru":"Микронидлинг и шрамы","en":"Microneedling & scars"},
    "bio":[
@@ -287,60 +280,92 @@ MASTER = {
       "ru":"Также занимается коррекцией бровей и окрашиванием хной, наращиванием и уплотнением ресниц. Следит за стерильностью инструментов и охотно подскажет, как ухаживать за ногтями между визитами.",
       "en":"She also shapes brows and tints them with henna, and does lash extensions and volume infills. She keeps her tools sterile and is happy to advise on caring for your nails between visits."}]},
  "natasha":{
-   "role":{"pl":"Stylistka paznokci","uk":"Майстриня манікюру","ru":"Мастер маникюра","en":"Nail stylist"},
-   "bio":[]},
- "fabian":{
-   "role":{"pl":"Fizjoterapeuta, masażysta","uk":"Фізіотерапевт, масажист","ru":"Физиотерапевт, массажист","en":"Physiotherapist & massage therapist"},
+   "role":{"pl":"Paznokcie, brwi i rzęsy","uk":"Нігті, брови та вії","ru":"Ногти, брови и ресницы","en":"Nails, brows & lashes"},
    "bio":[]},
  "elena":{
-   "role":{"pl":"Stylistka przedłużania rzęs","uk":"Майстриня з нарощування вій","ru":"Мастер по наращиванию ресниц","en":"Lash extension stylist"},
+   "role":{"pl":"Rzęsy i brwi","uk":"Вії та брови","ru":"Ресницы и брови","en":"Lashes & brows"},
+   "bio":[]},
+ "ola":{
+   "role":{"pl":"Paznokcie, rzęsy i brwi","uk":"Нігті, вії та брови","ru":"Ногти, ресницы и брови","en":"Nails, lashes & brows"},
+   "bio":[
+     {"pl":"Aleksandra, dla klientek Ola. Z wykształcenia technik usług kosmetycznych, stylizacją paznokci zajmuje się od 2007 roku i ma za sobą liczne szkolenia z branży beauty.",
+      "uk":"Александра, для клієнток просто Оля. За освітою технік косметичних послуг, стилізацією нігтів займається з 2007 року і пройшла чимало навчань у beauty-сфері.",
+      "ru":"Александра, для клиенток просто Оля. По образованию техник косметических услуг, стилизацией ногтей занимается с 2007 года и прошла множество обучений в бьюти-сфере.",
+      "en":"Aleksandra, Ola to her clients. A qualified beauty technician, she has been doing nails since 2007 and has completed many beauty training courses."},
+     {"pl":"Wykonuje manicure i pedicure hybrydowy oraz klasyczny, żelowanie naturalnej płytki i rekonstrukcję paznokci. Przedłuża rzęsy metodą 1:1 i objętościową, robi też hennę i regulację brwi.",
+      "uk":"Виконує гібридний і класичний манікюр та педикюр, гелеве покриття натуральної пластини та реконструкцію нігтів. Нарощує вії методом 1:1 та об'ємом, робить також хну і корекцію брів.",
+      "ru":"Выполняет гибридный и классический маникюр и педикюр, гелевое покрытие натуральной пластины и реконструкцию ногтей. Наращивает ресницы методом 1:1 и объёмом, делает также хну и коррекцию бровей.",
+      "en":"She does gel and classic manicure and pedicure, gel overlays on natural nails and nail repairs. She does 1:1 and volume lash extensions, as well as henna and brow shaping."}]},
+ "wiktoria-paznokcie":{
+   "role":{"pl":"Stylistka paznokci","uk":"Майстриня манікюру","ru":"Мастер маникюра","en":"Nail stylist"},
+   "bio":[
+     {"pl":"Stylizacją paznokci zajmuje się od 2014 roku. Wykonuje manicure, przedłużanie paznokci, zdobienia oraz pedicure.",
+      "uk":"Стилізацією нігтів займається з 2014 року. Виконує манікюр, нарощування нігтів, дизайн і педикюр.",
+      "ru":"Стилизацией ногтей занимается с 2014 года. Выполняет маникюр, наращивание ногтей, дизайн и педикюр.",
+      "en":"She has been doing nails since 2014: manicure, nail extensions, nail art and pedicure."}]},
+ "julia":{
+   "role":{"pl":"Brwi i rzęsy","uk":"Брови та вії","ru":"Брови и ресницы","en":"Brows & lashes"},
+   "bio":[
+     {"pl":"Specjalizuje się w naturalnej stylizacji brwi oraz przedłużaniu i laminacji rzęs. Kształt i efekt dobiera indywidualnie do rysów twarzy, dbając o zdrowie naturalnych włosków.",
+      "uk":"Спеціалізується на природній стилізації брів, нарощуванні та ламінуванні вій. Форму й ефект підбирає індивідуально під риси обличчя, дбаючи про здоров'я натуральних волосків.",
+      "ru":"Специализируется на естественной стилизации бровей, наращивании и ламинировании ресниц. Форму и эффект подбирает индивидуально под черты лица, заботясь о здоровье натуральных волосков.",
+      "en":"She specialises in natural brow styling and lash extensions and lamination. She matches shape and effect to your features, taking care of the natural hairs."},
+     {"pl":"Stawia na precyzję, sterylność i spokojną atmosferę podczas wizyty.",
+      "uk":"Робить ставку на точність, стерильність і спокійну атмосферу під час візиту.",
+      "ru":"Делает ставку на точность, стерильность и спокойную атмосферу во время визита.",
+      "en":"She values precision, sterility and a calm atmosphere during the visit."}]},
+ "diana":{
+   "role":{"pl":"Makijaż i stylizacja włosów","uk":"Макіяж і укладка волосся","ru":"Макияж и укладка волос","en":"Make-up & hair styling"},
+   "bio":[]},
+ "oksana":{
+   "role":{"pl":"Masaż i przedłużanie włosów","uk":"Масаж і нарощування волосся","ru":"Массаж и наращивание волос","en":"Massage & hair extensions"},
    "bio":[]},
 }
 
 # ---- opinie ----
 # Opinie klientow. Zrodlo: profil Booksy salonu (business 353903), pobrane
-# skryptem sync_reviews.py — 2026-09-16. Cytujemy tylko oceny 5/5, z imieniem
+# skryptem sync_reviews.py — 2026-12-05. Cytujemy tylko oceny 5/5, z imieniem
 # takim, jakie klient zostawil w Booksy; jezyk oryginalu zaznaczony przy
 # kazdej opinii, reszta to tlumaczenie.
 # Po dodaniu/usunieciu pozycji przelicz numeracje kluczy rev<i>_* automatycznie
 # w flat() — nic recznie sie nie wpisuje.
 REVIEWS = [
- {"id":18101942, "who":"Kristina",  # oryginal: pl
-  "text":{"pl":"Jestem bardzo zadowolona z wyniku. W końcu znalazłam mistrza, który był w stanie dokładnie zrealizować to, czego bym chciała. Chętnie przyjdę jeszcze na przedłużanie rzęs właśnie do tego salonu i do tego samego mistrza. Niesamowita robota, bardzo dziękuję!",
-    "uk":"Дуже задоволена результатом. Нарешті знайшла майстра, який зміг зробити саме те, чого я хотіла. Із задоволенням прийду на нарощування вій знову саме в цей салон і до того ж майстра. Неймовірна робота, дуже дякую!",
-    "ru":"Очень довольна результатом. Наконец нашла мастера, который смог сделать именно то, что я хотела. С удовольствием приду на наращивание ресниц снова именно в этот салон и к тому же мастеру. Потрясающая работа, большое спасибо!",
-    "en":"I am very happy with the result. I finally found a stylist who could do exactly what I wanted. I will gladly come back for lash extensions to this salon and to the same stylist. Amazing work, thank you so much!"},
-  "svc":{"pl":"Przedłużanie rzęs 4:1 · Elena","uk":"Нарощування вій 4:1 · Elena","ru":"Наращивание ресниц 4:1 · Elena","en":"Lash extensions 4:1 · Elena"}},
- {"id":18061363, "who":"Anastasia",  # oryginal: pl
-  "text":{"pl":"Jestem zachwycona pracą stylistki! Paznokcie są zrobione bardzo starannie i wyglądają przepięknie. W salonie jest ogromny wybór kolorów, więc na pewno każdy znajdzie coś dla siebie. Do tego panuje tam świetna atmosfera, a obsługa jest na najwyższym poziomie. Z przyjemnością tu wrócę!",
-    "uk":"Я в захваті від роботи майстрині! Нігті зроблені дуже акуратно й виглядають чудово. У салоні величезний вибір кольорів, тож кожен знайде щось для себе. До того ж там чудова атмосфера, а обслуговування на найвищому рівні. Із задоволенням повернуся!",
-    "ru":"Я в восторге от работы мастера! Ногти сделаны очень аккуратно и выглядят прекрасно. В салоне огромный выбор цветов, так что каждый найдёт что-то для себя. К тому же там отличная атмосфера, а обслуживание на высшем уровне. С удовольствием вернусь!",
-    "en":"I am delighted with the stylist's work! The nails are done very neatly and look gorgeous. The salon has a huge range of colours, so everyone will find something for themselves. On top of that the atmosphere is great and the service is top level. I will happily be back!"},
-  "svc":{"pl":"Odnowa żelowa · Weronika","uk":"Оновлення гелю · Weronika","ru":"Обновление геля · Weronika","en":"Gel refill · Weronika"}},
- {"id":18033724, "who":"Irena",  # oryginal: pl
-  "text":{"pl":"Bardzo dziękuję za ten manicure! Praca jest wykonana bardzo czysto i estetycznie. Noszę te paznokcie z ogromną przyjemnością, stylistka to profesjonalistka!",
-    "uk":"Дуже дякую за цей манікюр! Робота виконана дуже чисто й естетично. Ношу ці нігті з величезним задоволенням, майстриня — професіоналка!",
-    "ru":"Большое спасибо за этот маникюр! Работа выполнена очень чисто и эстетично. Ношу эти ногти с огромным удовольствием, мастер — профессионал!",
-    "en":"Thank you so much for this manicure! The work is very clean and neat. I wear these nails with great pleasure — the stylist is a true professional!"},
-  "svc":{"pl":"Manicure higieniczny + odnowa żelowa · Weronika","uk":"Гігієнічний манікюр + оновлення гелю · Weronika","ru":"Гигиенический маникюр + обновление геля · Weronika","en":"Hygienic manicure + gel refill · Weronika"}},
- {"id":18114899, "who":"Natalia",  # oryginal: ru
-  "text":{"pl":"Byłam u stylistki Weroniki, jestem bardzo zadowolona! Na pewno jeszcze wrócę.",
-    "uk":"Була в майстрині Вероніки, дуже задоволена! Обов'язково повернуся ще.",
-    "ru":"Была у мастера Вероники, очень довольна! Я ещё вернусь.",
-    "en":"I went to Weronika and I am very happy! I will definitely be back."},
-  "svc":{"pl":"Odnowa żelowa · Weronika","uk":"Оновлення гелю · Weronika","ru":"Обновление геля · Weronika","en":"Gel refill · Weronika"}},
- {"id":18022178, "who":"Olha",  # oryginal: pl
-  "text":{"pl":"Pedicure wykonany perfekcyjnie!",
-    "uk":"Педикюр зроблений ідеально!",
-    "ru":"Педикюр сделан идеально!",
-    "en":"A perfectly done pedicure!"},
-  "svc":{"pl":"Pedicure higieniczny · Weronika","uk":"Гігієнічний педикюр · Weronika","ru":"Гигиенический педикюр · Weronika","en":"Hygienic pedicure · Weronika"}},
- {"id":17866799, "who":"Paweł",  # oryginal: pl
-  "text":{"pl":"Masaż rewelacyjny jak zawsze.",
-    "uk":"Масаж чудовий, як завжди.",
-    "ru":"Массаж превосходный, как всегда.",
-    "en":"A superb massage, as always."},
-  "svc":{"pl":"Masaż stóp · Fabian","uk":"Масаж стоп · Fabian","ru":"Массаж стоп · Fabian","en":"Foot massage · Fabian"}},
+ {"id":20937261, "who":"Anna",  # oryginal: pl
+  "text":{"pl":"Jestem zachwycona. Stopy zadbane, pięknie opracowane. Polecam Panią Emilkę, cudowna dziewczyna.",
+    "uk":"Я у захваті. Стопи доглянуті, гарно опрацьовані. Рекомендую пані Емілію, чудова дівчина.",
+    "ru":"Я в восторге. Стопы ухоженные, красиво обработаны. Рекомендую пани Эмилию, чудесная девушка.",
+    "en":"I'm delighted. My feet are cared for and beautifully done. I recommend Emilia, a wonderful person."},
+  "svc":{"pl":"Pedicure hybrydowy + stopy · Emilia","uk":"Гібридний педикюр + стопи · Emilia","ru":"Гибридный педикюр + стопы · Emilia","en":"Gel pedicure + feet · Emilia"}},
+ {"id":20545328, "who":"Julita",  # oryginal: pl
+  "text":{"pl":"Polecam z całego serducha :) Rzęski mega :) Nawet regulacja brwi bezbolesna :) Pani Ola przecudna kobieta :) Uściski",
+    "uk":"Рекомендую від усього серця :) Вії супер :) Навіть корекція брів безболісна :) Пані Оля чудова жінка :) Обіймаю",
+    "ru":"Рекомендую от всего сердца :) Реснички супер :) Даже коррекция бровей безболезненная :) Пани Оля прекрасная женщина :) Обнимаю",
+    "en":"Recommend with all my heart :) The lashes are amazing :) Even the brow shaping was painless :) Ola is a lovely woman :) Hugs"},
+  "svc":{"pl":"Przedłużanie rzęs 5:1 · Ola","uk":"Нарощування вій 5:1 · Ola","ru":"Наращивание ресниц 5:1 · Ola","en":"Lash extensions 5:1 · Ola"}},
+ {"id":20481525, "who":"Emilia",  # oryginal: pl
+  "text":{"pl":"Pani Viktoria niezastąpiona, jeżeli chodzi o zabiegi na twarz. Nie tylko go wykona, ale dokładnie powie, co trzeba zrobić i jak dbać o cerę, by wyglądać dobrze. Za każdym razem wracam do niej z uśmiechem. Polecam",
+    "uk":"Пані Вікторія незамінна, коли йдеться про процедури для обличчя. Не лише зробить процедуру, а й докладно пояснить, що потрібно робити і як доглядати за шкірою, щоб гарно виглядати. Щоразу повертаюся до неї з усмішкою. Рекомендую",
+    "ru":"Пани Виктория незаменима, когда речь о процедурах для лица. Не только сделает процедуру, но и подробно объяснит, что нужно делать и как ухаживать за кожей, чтобы хорошо выглядеть. Каждый раз возвращаюсь к ней с улыбкой. Рекомендую",
+    "en":"Viktoria is irreplaceable when it comes to facial treatments. She doesn't just do the treatment, she explains exactly what to do and how to care for your skin to look good. I always come back to her with a smile. Recommended"},
+  "svc":{"pl":"Redukcja przebarwień · Viktoriia","uk":"Зменшення пігментації · Viktoriia","ru":"Уменьшение пигментации · Viktoriia","en":"Pigmentation reduction · Viktoriia"}},
+ {"id":20143619, "who":"Anastasia",  # oryginal: pl
+  "text":{"pl":"Bardzo dziękuję za wspaniały manicure! Jestem absolutnie zachwycona efektem — wszystko zostało zrobione bardzo starannie, pięknie i dokładnie tak, jak chciałam. W samym salonie panuje bardzo przyjemna atmosfera. Na pewno do was wrócę!",
+    "uk":"Щиро дякую за чудовий манікюр! Я в повному захваті від результату — все зроблено дуже старанно, красиво і саме так, як я хотіла. У салоні дуже приємна атмосфера. Обов'язково повернуся!",
+    "ru":"Большое спасибо за замечательный маникюр! Я в полном восторге от результата — всё сделано очень аккуратно, красиво и именно так, как я хотела. В самом салоне очень приятная атмосфера. Обязательно вернусь!",
+    "en":"Thank you so much for a wonderful manicure! I'm absolutely delighted with the result — everything was done carefully, beautifully and exactly as I wanted. The salon itself has a lovely atmosphere. I'll definitely be back!"},
+  "svc":{"pl":"Odnowa żelowa · Natasha","uk":"Корекція гелю · Natasha","ru":"Коррекция геля · Natasha","en":"Gel refill · Natasha"}},
+ {"id":20199519, "who":"Emilia",  # oryginal: pl
+  "text":{"pl":"Pani wykonująca zabieg jest bardzo miła, wszystko wykonane starannie, super atmosfera. Polecam",
+    "uk":"Майстриня дуже приємна, все зроблено старанно, чудова атмосфера. Рекомендую",
+    "ru":"Мастер очень приятная, всё сделано аккуратно, отличная атмосфера. Рекомендую",
+    "en":"The stylist is very kind, everything was done carefully, great atmosphere. Recommended"},
+  "svc":{"pl":"Pedicure hybrydowy · Ola","uk":"Гібридний педикюр · Ola","ru":"Гибридный педикюр · Ola","en":"Gel pedicure · Ola"}},
+ {"id":19202460, "who":"Bożena",  # oryginal: pl
+  "text":{"pl":"Żelowanie paznokci przez Emilkę — usługa przeprowadzona profesjonalnie, w warunkach najwyższej higieny, ze starannością. Polecam panią Emilię.",
+    "uk":"Гелеве покриття нігтів у Емілії — послуга виконана професійно, з найвищим рівнем гігієни та старанністю. Рекомендую пані Емілію.",
+    "ru":"Гелевое покрытие ногтей у Эмилии — услуга выполнена профессионально, с высочайшей гигиеной и аккуратностью. Рекомендую пани Эмилию.",
+    "en":"Gel nails by Emilia — done professionally, with the highest hygiene standards and great care. I recommend Emilia."},
+  "svc":{"pl":"Odnowa żelowa · Emilia","uk":"Корекція гелю · Emilia","ru":"Коррекция геля · Emilia","en":"Gel refill · Emilia"}},
 ]
 
 def flat():
