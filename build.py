@@ -87,7 +87,7 @@ def A(path):
     return "/" + path.lstrip("/")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VER = "19"  # cache-busting wersja dla styles.css / translations.js / app.js
+VER = "20"  # cache-busting wersja dla styles.css / translations.js / app.js
 BOOKSY = "https://badangel86.booksy.com/a/"
 # Numer telefonu — mocny sygnal lokalny (NAP) dla Google. Uzupelnic!
 PHONE = ""
@@ -276,524 +276,16 @@ if "masters" in SITE_DATA:
 # ---------------------------------------------------------------------------
 # CSS
 # ---------------------------------------------------------------------------
-CSS = """
-:root{
-  /* Neutrale ciepłe, dobrane pod złoty wordmark — czyste #fff na #000 czytało się
-     jak dowolny ciemny szablon i wychłodzało logo. */
-  /* Motyw "Nokturn" (2026-12): czern podbita sliwka zamiast neutralnej, perla
-     zamiast bieli, lakier (czerwien z portfolio paznokci) tylko na glownym CTA. */
-  --night:#110b0f;--night-2:#160e13;--velvet:#1d1318;--velvet-2:#26181f;--wine:#3c1322;
-  --lacquer:#c41e3a;--lacquer-2:#dc2d4b;--champagne:#d4b98f;
-  --pearl:#f3eae6;--pearl-dim:#cdbfc2;--mist:#a1919a;--mist-dim:#6f6167;
-  --black:var(--night);--ink-2:var(--velvet);--white:var(--pearl);--grey:var(--mist);
-  --gold:var(--champagne);--line:rgba(243,234,230,.10);
-  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-  --serif:'Forum','Cormorant Garamond',Georgia,serif;
-  /* jedna skala odstępów — sekcje wcześniej miały przypadkowe wartości */
-  --sp-1:8px;--sp-2:16px;--sp-3:28px;--sp-4:48px;--sp-5:80px;--sp-6:120px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--white);background:var(--night);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-
-/* NAV */
-/* Bez mix-blend-mode: difference — nad jasnym zdjęciem odwracał kolory, linki
-   robiły się cyjanowe a wordmark praktycznie znikał. Zamiast tego stały scrim. */
-header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
-  padding:18px 28px;transition:background .4s,box-shadow .4s;color:var(--white)}
-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(17,11,15,.72),rgba(17,11,15,.28) 62%,transparent);transition:opacity .4s}
-header.solid::before{opacity:0}
-header.solid{background:rgba(17,11,15,.86);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-header .brand{font-family:var(--serif);font-size:22px;letter-spacing:.32em;font-weight:500;padding-left:.32em}
-header nav{display:flex;gap:30px}
-header nav a{font-size:13px;font-weight:500;letter-spacing:.02em;padding:6px 4px;opacity:.95;transition:opacity .2s}
-header nav a:hover{opacity:.6}
-.nav-cta{display:flex;gap:14px;align-items:center}
-.lang-switch{display:flex;align-items:center;gap:2px}
-/* Przelacznik to teraz linki (kazdy jezyk ma wlasny URL), a nie <button>. */
-.lang-switch a{display:inline-block;color:currentColor;text-decoration:none;
-  font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.12em;padding:5px 7px;
-  opacity:.42;transition:opacity .2s;line-height:1}
-.lang-switch a:hover{opacity:.8}
-.lang-switch a.active{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-.drawer .lang-switch{margin-top:28px;gap:10px;justify-content:flex-start}
-.drawer .lang-switch a{font-size:15px;letter-spacing:.14em;padding:8px 12px;border:1px solid var(--line);border-radius:40px;opacity:.6}
-.drawer .lang-switch a.active{opacity:1;text-decoration:none;background:var(--white);color:#111;border-color:var(--white)}
-.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0}
-.burger span{width:22px;height:2px;background:currentColor;display:block}
-.drawer{position:fixed;inset:0;z-index:200;background:rgba(17,11,15,.97);backdrop-filter:blur(8px);
-  display:flex;flex-direction:column;padding:80px 28px 40px;transform:translateX(100%);
-  transition:transform .45s cubic-bezier(.6,0,.2,1)}
-.drawer.open{transform:translateX(0)}
-.drawer a{font-size:20px;font-weight:500;padding:16px 0;border-bottom:1px solid var(--line)}
-.drawer .close{position:absolute;top:22px;right:26px;font-size:30px;line-height:1;cursor:pointer;background:none;border:0;color:#fff}
-
-.btn{display:inline-block;min-width:264px;padding:13px 24px;border-radius:4px;font-size:13px;font-weight:600;
-  letter-spacing:.06em;text-transform:uppercase;transition:all .25s;cursor:pointer;text-align:center;backdrop-filter:blur(4px)}
-.btn.solid{background:rgba(244,241,234,.94);color:#111}
-.btn.solid:hover{background:#fff}
-/* Ghost nad ścianą zdjęć: .5 alfa nie wystarczało, tekst gubił się na jaśniejszym kadrze. */
-.btn.ghost{background:rgba(14,14,17,.72);color:var(--white);border:1px solid var(--line)}
-.btn.ghost:hover{background:rgba(30,30,34,.85);border-color:rgba(244,241,234,.24)}
-.btn.sm{min-width:auto;padding:9px 20px}
-.btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:0 20px}
-
-.eyebrow{font-size:12px;letter-spacing:.36em;text-transform:uppercase;opacity:.72;margin-bottom:20px}
-.wrap{max-width:1200px;margin:0 auto}
-.stars{color:var(--champagne);letter-spacing:2px}
-
-/* SECTION headers */
-.section-head{text-align:center;margin-bottom:var(--sp-5)}
-.section-head h2{font-family:var(--serif);font-size:clamp(36px,5vw,60px);font-weight:400;letter-spacing:-.01em}
-/* Złota kreska pod nagłówkiem sekcji — jedyny powtarzalny element strukturalny,
-   ten sam akcent co w wordmarku. */
-.section-head h2::after{content:"";display:block;width:34px;height:1px;background:var(--gold);
-  margin:20px auto 0;opacity:.85}
-.section-head p{margin-top:18px;color:var(--grey);font-weight:300;letter-spacing:.03em}
-section.block{padding:var(--sp-6) 24px}
-
-/* SERVICE CARDS (photo) — 9 kategorii, więc 3 kolumny dają pełne 3x3.
-   Przy 4 kolumnach ostatnia karta zostawała sama w rzędzie. */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-/* Karta bez ramki i bez zaokrągleń: zdjęcie ma być kartą, a nie zawartością
-   pudełka. Podpis trzyma się zdjęcia cienką złotą kreską. */
-.card{display:flex;flex-direction:column;overflow:hidden;background:var(--ink-2);
-  transition:transform .35s cubic-bezier(.2,.7,.3,1);text-decoration:none;position:relative}
-.card::after{content:"";position:absolute;inset:0;pointer-events:none;
-  box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .35s}
-.card:hover{transform:translateY(-5px)}
-.card:hover::after{box-shadow:inset 0 0 0 1px rgba(194,160,102,.5)}
-.card .thumb{aspect-ratio:4/5;background-size:cover;background-position:center;transition:filter .35s}
-.card:hover .thumb{filter:brightness(1.06)}
-.card .cap{padding:20px 20px 22px;position:relative}
-.card .cap::before{content:"";position:absolute;top:0;left:20px;width:26px;height:1px;background:var(--gold);opacity:.8}
-.card h3{font-family:var(--serif);font-size:25px;font-weight:400;letter-spacing:.005em}
-.card .price{font-size:13px;color:var(--gold);margin-top:6px;letter-spacing:.05em}
-.card .go{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--white);
-  margin-top:14px;opacity:.5;transition:opacity .3s}
-.card:hover .go{opacity:1}
-
-/* SPLIT */
-.split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:90vh}
-.split .media{background-size:cover;background-position:center;min-height:60vh}
-.split .body{display:flex;flex-direction:column;justify-content:center;padding:8vw;background:var(--night-2)}
-.split .body h2{font-family:var(--serif);font-size:clamp(34px,4.4vw,56px);font-weight:400;line-height:1.05}
-.split .body p{margin-top:20px;color:var(--pearl-dim);font-weight:300;line-height:1.7;font-size:15px}
-.split .body .btns{justify-content:flex-start;padding:0;margin-top:34px}
-
-/* TEAM */
-.team{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
-.member{text-align:center;text-decoration:none;display:block;transition:transform .3s}
-.member:hover{transform:translateY(-4px)}
-.member .ph{aspect-ratio:3/4;border-radius:8px;background-size:cover;background-position:center;
-  background-color:var(--velvet);border:1px solid var(--line);position:relative}
-.member .ph::after{content:attr(data-i);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-family:var(--serif);font-size:64px;color:var(--mist-dim);z-index:-1}
-.member h4{font-family:var(--serif);font-size:24px;font-weight:400;margin-top:18px}
-.member span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
-
-/* REVIEWS */
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
-.review{border:1px solid var(--line);border-radius:6px;padding:32px;background:var(--velvet)}
-.review p{margin-top:16px;font-weight:300;line-height:1.6;color:var(--pearl-dim);font-size:15px}
-.review .who{margin-top:22px;font-size:13px;color:var(--grey)}
-.review .who b{color:#fff;font-weight:500}
-
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;margin-top:56px;align-items:start}
-.info-row{padding:22px 0;border-bottom:1px solid var(--line)}
-.info-row .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist-dim)}
-.info-row .v{font-size:17px;font-weight:300;margin-top:8px;line-height:1.5}
-.map{aspect-ratio:1/1;border-radius:8px;overflow:hidden;border:1px solid var(--line);filter:grayscale(1) contrast(1.05) brightness(.85);transition:filter .4s}
-.map:hover{filter:grayscale(0)}
-.map iframe{width:100%;height:100%;border:0}
-
-/* SUBPAGE HERO */
-.subhero{position:relative;min-height:64vh;display:flex;align-items:flex-end;overflow:hidden}
-.subhero .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
-.subhero .scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.8))}
-.subhero .inner{padding:0 24px 60px;max-width:1200px;margin:0 auto;width:100%}
-.subhero .eyebrow{margin-bottom:14px}
-.subhero h1{font-family:var(--serif);font-size:clamp(40px,7vw,84px);font-weight:400;line-height:1}
-.subhero .lead{margin-top:16px;font-size:18px;font-weight:300;color:var(--pearl-dim);max-width:640px}
-.crumbs{position:absolute;top:96px;left:24px;z-index:2;font-size:12px;letter-spacing:.1em;color:var(--pearl-dim)}
-.crumbs a{opacity:.8}.crumbs a:hover{opacity:1;text-decoration:underline}
-
-/* PRICE LIST */
-.intro-band{padding:80px 24px;text-align:center;background:var(--night-2)}
-.intro-band p{max-width:720px;margin:0 auto;font-size:19px;font-weight:300;line-height:1.7;color:var(--pearl-dim)}
-.pricelist{max-width:900px;margin:0 auto;padding:20px 24px 100px}
-.price-item{display:flex;align-items:center;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
-.price-item .txt{flex:1;min-width:0}
-.price-item h3{font-family:var(--serif);font-size:23px;font-weight:400}
-.price-item .desc{color:var(--grey);font-weight:300;font-size:14px;margin-top:6px;line-height:1.5}
-.price-item .dur{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist-dim);margin-top:8px}
-.price-item .amt{font-family:var(--serif);font-size:24px;white-space:nowrap}
-.price-item .book{white-space:nowrap}
-
-/* GALLERY */
-.gallery{padding:20px 24px 40px;max-width:1240px;margin:0 auto}
-.gallery .cols{column-count:4;column-gap:14px}
-.gallery img{width:100%;height:auto;margin:0 0 14px;border-radius:8px;display:block;break-inside:avoid;
-  border:1px solid var(--line);transition:opacity .3s}
-.gallery img:hover{opacity:.85}
-@media(max-width:1000px){.gallery .cols{column-count:3}}
-@media(max-width:680px){.gallery .cols{column-count:2}}
-
-/* MASTER PAGE */
-.master{display:grid;grid-template-columns:1fr 1fr;gap:64px;max-width:1100px;margin:0 auto;padding:120px 24px;align-items:start}
-.master .portrait{aspect-ratio:3/4;border-radius:10px;background-size:cover;background-position:center;background-color:var(--velvet);border:1px solid var(--line);position:sticky;top:110px}
-.master .role{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
-.master h1{font-family:var(--serif);font-size:clamp(44px,6vw,72px);font-weight:400;margin:12px 0 28px}
-.master .bio p{color:var(--pearl-dim);font-weight:300;line-height:1.8;font-size:16px;margin-bottom:18px}
-.master .serves{margin-top:36px}
-.master .serves .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist-dim);margin-bottom:16px}
-.chip{display:inline-block;border:1px solid var(--line);border-radius:40px;padding:9px 18px;font-size:13px;margin:0 8px 8px 0;transition:all .25s}
-.chip:hover{background:#fff;color:#111;border-color:#fff}
-
-/* FOOTER */
-footer{background:var(--night);padding:50px 24px;text-align:center;border-top:1px solid var(--line)}
-footer .brand{font-family:var(--serif);font-size:20px;letter-spacing:.3em;padding-left:.3em}
-footer .soc{display:flex;gap:26px;justify-content:center;margin:24px 0;font-size:13px;letter-spacing:.08em}
-footer .soc a{color:var(--grey)}footer .soc a:hover{color:#fff}
-footer small{color:var(--mist-dim);font-size:12px}
-
-@media(max-width:900px){
-  header nav{display:none}
-  header .nav-cta .btn{display:none}
-  header .brand{font-size:18px;letter-spacing:.24em}
-  .burger{display:flex}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .team{grid-template-columns:repeat(2,1fr)}
-  .reviews{grid-template-columns:1fr}
-  .split{grid-template-columns:1fr}
-  .contact-grid{grid-template-columns:1fr;gap:40px}
-  .master{grid-template-columns:1fr;gap:32px}
-  .master .portrait{position:relative;top:0;max-width:420px}
-  .btn{min-width:min(88vw,320px)}
-  .price-item{flex-wrap:wrap;gap:12px}
-  .price-item .amt{font-size:20px}
-}
-@media(max-width:560px){
-  /* Wcześniej 1 kolumna: 9 usług = ponad 6 ekranów przewijania, zanim
-     zobaczysz ostatnią. Dwie kolumny z niższą kartą mieszczą je w trzech. */
-  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .card .thumb{aspect-ratio:1/1}
-  .card .cap{padding:12px 12px 14px}
-  .card .cap::before{left:12px;width:20px}
-  .card h3{font-size:19px}
-  .card .price{font-size:12px;margin-top:4px}
-  /* Cała karta jest linkiem, a w dwóch kolumnach ten podpis łamał się na dwie
-     linijki i tylko zagęszczał kadr. */
-  .card .go{display:none}
-  .team{grid-template-columns:1fr 1fr}
-  .price-item .book{width:100%}
-  .price-item .book .btn{width:100%}
-  section.block{padding:var(--sp-5) 16px}
-  .section-head{margin-bottom:var(--sp-4)}
-  .panel .top{padding-top:76px}
-}
-
-/* ---- REVEAL (animacje scrollem) ---- */
-.reveal{transition:opacity .7s ease,transform .7s ease}
-.js .reveal{opacity:0;transform:translateY(26px)}
-.js .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  .js .reveal{opacity:1;transform:none;transition:none}
-  .hero2 .h-arch img,.hero2 .halo::after{animation:none}
-  .hero2 .h-arch img:first-child{opacity:1}
-}
-
-/* ---- FOKUS KLAWIATURY ----
-   Nic wcześniej nie pokazywało, gdzie jest fokus przy nawigacji tabem. */
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
-.btn:focus-visible,.card:focus-visible,.member:focus-visible{outline-offset:4px}
-
-/* ---- BACK TO TOP + MOBILE CTA ---- */
-.to-top{position:fixed;right:20px;bottom:20px;z-index:90;width:46px;height:46px;border-radius:50%;
-  background:rgba(20,20,22,.82);backdrop-filter:blur(8px);border:1px solid var(--line);color:#fff;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;font-size:20px;opacity:0;pointer-events:none;transition:opacity .3s}
-.to-top.show{opacity:1;pointer-events:auto}
-.to-top:hover{background:rgba(45,45,50,.92)}
-.mcta{position:fixed;left:0;right:0;bottom:0;z-index:95;display:none;padding:11px 14px;
-  background:rgba(17,11,15,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-.mcta .btn{display:block;min-width:0;width:100%}
-/* Pasek wchodzi dopiero za hero (klasa past-hero z app.js) i wjeżdża z dołu. */
-.mcta{transform:translateY(110%);transition:transform .32s cubic-bezier(.2,.7,.3,1)}
-body.past-hero .mcta{transform:none}
-@media(max-width:760px){.mcta{display:block}.to-top{bottom:78px;right:16px}}
-@media(prefers-reduced-motion:reduce){.mcta{transition:none}}
-
-/* ---- OPEN NOW BADGE ---- */
-.open-badge{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.03em;margin-top:14px;
-  padding:7px 14px;border-radius:40px;border:1px solid var(--line);color:var(--pearl-dim)}
-.open-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#888}
-.open-badge.open::before{background:#48c774;box-shadow:0 0 0 3px rgba(72,199,116,.22)}
-.open-badge.closed::before{background:#e06060}
-
-/* ---- FAQ ---- */
-.svc-seo{background:var(--velvet)}
-.prose{max-width:820px;margin:34px auto 0}
-.prose p{color:var(--pearl-dim);font-weight:300;line-height:1.8;font-size:16px;margin:0 0 20px}
-.prose p:last-child{margin-bottom:0}
-.rel-block{background:var(--night-2);padding-bottom:70px}
-.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
-@media(max-width:760px){.rel-grid{grid-template-columns:1fr}}
-.rel-card{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:2px;
-  text-decoration:none;transition:border-color .3s,background .3s}
-.rel-card:hover{border-color:var(--gold);background:var(--velvet-2)}
-.rel-n{display:block;font-family:var(--serif);font-size:19px;color:#fff;margin-bottom:6px}
-.rel-d{display:block;font-size:13px;color:var(--mist);font-weight:300;line-height:1.6}
-.faq{max-width:820px;margin:52px auto 0}
-.faq-item{border-bottom:1px solid var(--line)}
-.faq-q{width:100%;text-align:left;background:none;border:0;color:#fff;font-family:var(--serif);font-size:clamp(19px,2.4vw,23px);
-  font-weight:400;padding:24px 42px 24px 0;cursor:pointer;position:relative}
-.faq-q::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--sans);
-  font-size:24px;font-weight:300;color:var(--grey);transition:transform .3s}
-.faq-item.open .faq-q::after{content:"−"}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
-.faq-a p{color:var(--pearl-dim);font-weight:300;line-height:1.7;font-size:15px;padding:0 0 24px;margin:0}
-
-/* ---- GIFT CARDS ---- */
-.gift-wrap{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;
-  border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.gift-body{padding:clamp(36px,5vw,60px);background:var(--velvet)}
-.gift-body h2{font-family:var(--serif);font-size:clamp(30px,4vw,48px);font-weight:400}
-.gift-body p{margin:18px 0 32px;color:var(--pearl-dim);font-weight:300;line-height:1.7;font-size:16px}
-.gift-art{background:url('/assets/emblem.png') center/58% no-repeat, radial-gradient(120% 120% at 30% 20%,#241d14,#0a0a0c);
-  min-height:240px}
-@media(max-width:760px){.gift-wrap{grid-template-columns:1fr}.gift-art{min-height:170px}}
-
-/* ---- SHARE ---- */
-.share-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.share-row a,.share-row button{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:40px;
-  border:1px solid var(--line);background:rgba(20,20,22,.5);color:#fff;font-size:14px;font-weight:500;cursor:pointer;
-  font-family:var(--sans);transition:all .2s;letter-spacing:.02em}
-.share-row a:hover,.share-row button:hover{background:#fff;color:#111;border-color:#fff}
-.share-row svg{width:17px;height:17px;fill:currentColor;flex:none}
-
-/* ---- LIGHTBOX ---- */
-.gallery img{cursor:zoom-in}
-.lb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center}
-.lb.open{display:flex}
-.lb img{max-width:92vw;max-height:86vh;border-radius:6px;box-shadow:0 20px 70px rgba(0,0,0,.7)}
-.lb button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;line-height:1}
-.lb .lb-close{top:18px;right:24px;font-size:36px}
-.lb .lb-nav{top:50%;transform:translateY(-50%);font-size:46px;padding:12px 20px;opacity:.65}
-.lb .lb-nav:hover{opacity:1}
-.lb .lb-prev{left:6px}.lb .lb-next{right:6px}
-@media(max-width:600px){.lb .lb-nav{font-size:34px;padding:8px 12px}}
-
-/* ---- KALKULATOR ---- */
-#kalk{padding:130px 24px 170px;background:var(--night-2);min-height:100vh}
-.calc{max-width:900px;margin:44px auto 0}
-.calc-cat{margin-bottom:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--velvet)}
-.calc-cat>summary{list-style:none;cursor:pointer;padding:20px 24px;font-family:var(--serif);font-size:23px;font-weight:400;
-  display:flex;justify-content:space-between;align-items:center}
-.calc-cat>summary::-webkit-details-marker{display:none}
-.calc-cat>summary::after{content:"+";color:var(--grey);font-size:22px;font-family:var(--sans)}
-.calc-cat[open]>summary::after{content:"−"}
-.calc-row{display:flex;align-items:center;gap:15px;padding:15px 24px;border-top:1px solid var(--line);cursor:pointer}
-.calc-row:hover{background:var(--velvet-2)}
-.calc-row input{width:18px;height:18px;accent-color:#fff;cursor:pointer;flex:none}
-.calc-row .cn{flex:1;font-weight:300;font-size:15px}
-.calc-row .cp{font-family:var(--serif);font-size:18px;white-space:nowrap;color:var(--pearl-dim)}
-.calc-note{max-width:900px;margin:22px auto 0;color:var(--mist-dim);font-size:13px;text-align:center;line-height:1.6}
-.calc-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;background:rgba(17,11,15,.96);backdrop-filter:blur(12px);
-  border-top:1px solid var(--line);padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.calc-bar .sum{font-family:var(--serif);font-size:27px;line-height:1.1}
-.calc-bar .sum small{display:block;font-family:var(--sans);font-size:11px;color:var(--grey);letter-spacing:.14em;text-transform:uppercase}
-.calc-bar .cta{display:flex;gap:10px;align-items:center;flex:none}
-.calc-bar .clear{background:none;border:0;color:var(--grey);cursor:pointer;font-size:13px;font-family:var(--sans);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:620px){.calc-bar{flex-wrap:wrap;justify-content:center;text-align:center;gap:10px}.calc-bar .sum{width:100%}}
-.calc-bar ~ .mcta{display:none !important}
-
-/* ---- PORTFOLIO FILTER ---- */
-.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:40px auto 8px;max-width:900px}
-.filters button{appearance:none;background:transparent;border:1px solid var(--line);border-radius:40px;color:var(--pearl-dim);
-  font-family:var(--sans);font-size:13px;letter-spacing:.03em;padding:9px 18px;cursor:pointer;transition:all .2s}
-.filters button:hover{border-color:rgba(255,255,255,.4)}
-.filters button.active{background:#fff;color:#111;border-color:#fff}
-.gallery img.hide{display:none}
-
-/* ---- BEFORE / AFTER SLIDER ---- */
-/* Dwa zabiegi obok siebie: laminacja brwi i mikroneedling. */
-.ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px;align-items:start}
-.ba-item{margin:0}
-.ba-item figcaption{margin-top:14px;text-align:center;font-size:12px;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--gold);opacity:.9}
-@media(max-width:860px){.ba-pair{grid-template-columns:1fr;gap:34px}}
-.ba{max-width:720px;margin:0 auto;position:relative;aspect-ratio:4/3;border-radius:2px;overflow:hidden;
-  border:1px solid var(--line);user-select:none;touch-action:none;cursor:ew-resize}
-.ba .ba-img{position:absolute;inset:0;background-size:cover;background-position:center}
-.ba .ba-after{clip-path:inset(0 0 0 50%)}
-.ba .ba-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px);box-shadow:0 0 12px rgba(0,0,0,.5)}
-.ba .ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;
-  background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;color:#111;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
-.ba .ba-tag{position:absolute;bottom:14px;font-size:11px;letter-spacing:.16em;font-weight:600;color:#fff;
-  background:rgba(0,0,0,.5);padding:5px 11px;border-radius:40px;backdrop-filter:blur(4px)}
-.ba .ba-tag.l{left:14px}.ba .ba-tag.r{right:14px}
-
-/* ---- WYSZUKIWARKA CENNIKA ---- */
-.s-open{background:none;border:0;color:currentColor;cursor:pointer;padding:6px;display:flex;
-  align-items:center;opacity:.7;transition:opacity .2s}
-.s-open:hover{opacity:1}
-.drawer a[data-search-open]{color:var(--gold)}
-.s-box{position:fixed;inset:0;z-index:300;display:none;background:rgba(10,6,9,.84);
-  backdrop-filter:blur(6px);padding:12vh 20px 20px}
-.s-box.on{display:block}
-body.search-open{overflow:hidden}
-.s-panel{max-width:660px;margin:0 auto;background:var(--ink-2);border:1px solid var(--line);
-  border-radius:3px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.s-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);color:var(--grey)}
-.s-head input{flex:1;background:none;border:0;outline:none;color:var(--white);font-family:var(--sans);
-  font-size:17px;letter-spacing:.01em;min-width:0}
-.s-head input::placeholder{color:var(--grey)}
-.s-head input::-webkit-search-cancel-button{display:none}
-.s-close{background:none;border:0;color:var(--grey);font-size:26px;line-height:1;cursor:pointer;padding:0 2px}
-.s-close:hover{color:var(--white)}
-.s-out{max-height:52vh;overflow-y:auto}
-.s-row{display:grid;grid-template-columns:1fr auto auto;gap:6px 16px;align-items:baseline;
-  padding:13px 18px;border-bottom:1px solid var(--line);transition:background .2s}
-.s-row:hover{background:rgba(244,241,234,.05)}
-/* Pozycje w siatce ustawione wprost — bez tego cena wskakiwala w pierwsza
-   kolumne i wypychala nazwe uslugi na prawo. */
-.s-name{grid-column:1;grid-row:1;color:var(--white);font-size:15px}
-.s-cat{grid-column:1;grid-row:2;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey)}
-.s-dur{grid-column:2;grid-row:1;font-size:12px;color:var(--grey);white-space:nowrap}
-.s-price{grid-column:3;grid-row:1;color:var(--gold);font-size:14px;white-space:nowrap}
-.s-none,.s-hint{padding:16px 18px;color:var(--grey);font-size:12.5px;line-height:1.5}
-.s-hint{border-top:1px solid var(--line)}
-.s-box.has-results .s-hint{display:none}
-@media(max-width:560px){.s-box{padding:8vh 12px 12px}.s-row{padding:12px 14px}}
-/* =====================================================================
-   MOTYW "NOKTURN" (2026-12-05)
-   Sygnatura: aureola — cienka elipsa nad wordmarkiem z wedrujacym
-   blikiem; ten sam luk wraca jako okno-luk w hero i kadr portretow.
-   Lakier (czerwien) tylko na glownym CTA. Reszta cicha.
-   ===================================================================== */
-body{background:var(--night)}
-::selection{background:var(--lacquer);color:#fff}
-header .brand,footer .brand{font-family:var(--serif);font-weight:400}
-header.solid{background:rgba(17,11,15,.88)}
-
-.btn{border-radius:999px;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;
-  min-width:236px;padding:15px 28px;backdrop-filter:none;transition:background .25s,border-color .25s,color .25s,transform .25s}
-.btn.solid{background:var(--lacquer);color:#fff7f5}
-.btn.solid:hover{background:var(--lacquer-2)}
-.btn.ghost{background:transparent;color:var(--pearl);border:1px solid rgba(243,234,230,.28)}
-.btn.ghost:hover{background:rgba(243,234,230,.06);border-color:var(--pearl)}
-.btn.sm{min-width:auto;padding:10px 20px;font-size:11px}
-.btn:active{transform:translateY(1px)}
-
-/* HERO */
-.hero2{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.08fr .92fr;
-  align-items:center;gap:5vw;padding:118px 6vw 64px;overflow:hidden;
-  background:radial-gradient(60% 70% at 18% 46%,rgba(60,19,34,.62),transparent 72%),
-             radial-gradient(40% 50% at 86% 80%,rgba(60,19,34,.35),transparent 70%),var(--night)}
-.hero2 .h-copy{text-align:left;max-width:640px}
-.hero2 .eyebrow{color:var(--champagne);opacity:.9;margin-bottom:34px}
-.hero2 .h-mark{position:relative;width:min(560px,100%);margin-top:30px}
-.hero2 .logo{width:100%;height:auto;filter:drop-shadow(0 10px 34px rgba(0,0,0,.55))}
-.halo{position:absolute;left:50%;top:-22px;width:46%;aspect-ratio:5.2/1;transform:translateX(-50%);
-  border-radius:50%;border:1.5px solid rgba(212,185,143,.5);
-  box-shadow:0 0 26px rgba(212,185,143,.22),inset 0 0 14px rgba(212,185,143,.12);pointer-events:none}
-@property --ha{syntax:'<angle>';initial-value:0deg;inherits:false}
-.halo::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;padding:1.5px;
-  background:conic-gradient(from var(--ha),transparent 0 62%,rgba(255,246,230,.95) 74%,transparent 86%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:haloSpin 9s linear infinite}
-@keyframes haloSpin{to{--ha:360deg}}
-.hero2 .rating{margin-top:40px;font-size:14px;letter-spacing:.06em;color:var(--pearl-dim)}
-.hero2 .btns{justify-content:flex-start;padding:0;margin-top:40px}
-.h-arch{position:relative;justify-self:end;width:min(100%,500px);aspect-ratio:3/4;max-height:76vh;
-  border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--velvet)}
-.h-arch::after{content:"";position:absolute;inset:12px;border-radius:999px 999px 2px 2px;
-  border:1px solid rgba(243,234,230,.28);pointer-events:none}
-.h-arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
-  animation:archFade 25s ease-in-out infinite both}
-@keyframes archFade{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
-@media(max-width:900px){
-  .hero2{grid-template-columns:1fr;gap:44px;padding:108px 22px 56px;text-align:center;
-    background:radial-gradient(90% 50% at 50% 26%,rgba(60,19,34,.6),transparent 72%),var(--night)}
-  .hero2 .h-copy{text-align:center;margin:0 auto}
-  .hero2 .eyebrow{margin-bottom:36px}
-  .hero2 .h-mark{margin:0 auto;width:min(480px,88vw)}
-  .halo{top:-16px}
-  .hero2 .btns{justify-content:center}
-  .h-arch{justify-self:center;width:min(78vw,360px);max-height:none}
-}
-
-/* NAGLOWKI SEKCJI: mala aureola zamiast zlotej kreski */
-.section-head h2{font-weight:400;letter-spacing:.01em}
-.section-head h2::after{content:none}
-.section-head::before{content:"";display:block;width:44px;height:11px;margin:0 auto 24px;
-  border:1px solid var(--champagne);border-radius:50%;opacity:.75}
-.section-head p{color:var(--mist)}
-
-/* KARTY USLUG: podpis na zdjeciu, 4 kolumny = pelne 2 rzedy dla 8 kategorii */
-.grid{grid-template-columns:repeat(4,1fr);gap:16px}
-.card{border-radius:4px;background:var(--velvet)}
-.card::after{border-radius:4px}
-.card:hover::after{box-shadow:inset 0 0 0 1px rgba(212,185,143,.55)}
-.card .thumb{aspect-ratio:3/4;transition:transform .6s cubic-bezier(.2,.7,.3,1),filter .35s}
-.card:hover .thumb{transform:scale(1.035)}
-.card .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 20px;
-  background:linear-gradient(180deg,transparent,rgba(17,11,15,.78) 45%,rgba(17,11,15,.94))}
-.card .cap::before{content:none}
-.card h3{font-size:27px;font-weight:400;line-height:1.05}
-.card .price{color:var(--champagne)}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){
-  .card .thumb{aspect-ratio:3/4}
-  .card .cap{padding:46px 12px 12px}
-  .card h3{font-size:20px}
-}
-
-/* SPLIT */
-.split .body{background:var(--night-2)}
-.split .body h2{font-weight:400}
-.split .eyebrow{color:var(--champagne)}
-
-/* ZESPOL: portrety w luku */
-.team{grid-template-columns:repeat(3,1fr);max-width:980px;margin:60px auto 0;gap:46px 30px}
-.member .ph{border-radius:999px 999px 4px 4px;border:0;transition:box-shadow .35s}
-.member:hover .ph{box-shadow:0 0 0 1px var(--champagne),0 0 0 8px var(--night),0 0 0 9px rgba(212,185,143,.45)}
-.member h4{font-size:27px;font-weight:400;margin-top:20px}
-.member span{font-size:11px;letter-spacing:.18em;color:var(--mist)}
-.ph.noph,.portrait.noph{background:radial-gradient(80% 60% at 50% 30%,var(--wine),var(--velvet))!important}
-.ph.noph::after,.portrait.noph::after{content:attr(data-i);position:absolute;inset:0;display:flex;align-items:center;
-  justify-content:center;font-family:var(--serif);font-size:96px;color:var(--champagne);opacity:.7;z-index:0}
-.master .portrait{border-radius:999px 999px 6px 6px;border:0}
-@media(max-width:900px){.team{grid-template-columns:repeat(2,1fr);gap:34px 16px}.member h4{font-size:22px}}
-
-/* OPINIE */
-.review{background:var(--velvet);border:0;border-radius:4px}
-.review p{color:var(--pearl-dim)}
-.review .who b{color:var(--pearl)}
-
-/* PODSTRONY */
-.subhero .scrim{background:linear-gradient(180deg,rgba(17,11,15,.35),rgba(17,11,15,.55) 45%,rgba(17,11,15,.95))}
-.subhero h1,.master h1,.price-item h3,.price-item .amt{font-weight:400}
-.subhero .eyebrow{color:var(--champagne)}
-.chip:hover,.filters button.active{background:var(--pearl);color:var(--night);border-color:var(--pearl)}
-.calc-row input{accent-color:var(--lacquer)}
-footer{background:var(--night)}
-.price-item .book .btn.solid{background:transparent;color:var(--pearl);border:1px solid rgba(243,234,230,.26)}
-.price-item .book .btn.solid:hover{background:var(--lacquer);border-color:var(--lacquer);color:#fff7f5}
-
-"""
+# Arkusz stylow zyje w theme_css.py (redesign 2026-12-05).
+from theme_css import CSS  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # SZABLONY
 # ---------------------------------------------------------------------------
 # Forum (rzymskie kapitaliki, "anielskie" napisy) + Manrope — oba z cyrylica
 # i latin-ext, bo strona jest po polsku, ukrainsku i rosyjsku.
-_FONT_CSS = ("https://fonts.googleapis.com/css2?family=Forum"
-             "&family=Manrope:wght@300;400;500;600&display=swap")
+_FONT_CSS = ("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400"
+             "&family=Manrope:wght@400;500;600&display=swap")
 # Arkusz z Google Fonts blokowal pierwsze malowanie strony (LCP). Ladujemy go
 # asynchronicznie: media="print" -> przegladarka nie czeka, onload wlacza go dla ekranu.
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -965,15 +457,47 @@ BOOKSY_FOOT = f'<a href="{BOOKSY}" target="_blank" rel="noopener">Booksy</a>' if
 
 
 def footer_html():
+    svc_links = "".join(f'<a href="{U("usluga-" + c["slug"] + ".html")}">{P("cat_" + c["slug"] + "_name") or c["name"]}</a>'
+                        for c in CATEGORIES)
     return f"""
 <footer>
-  <div class="brand">BAD&nbsp;ANGEL</div>
-  <div class="soc">
-    <a href="{IG}" target="_blank" rel="noopener">Instagram</a>
-    <a href="{FB}" target="_blank" rel="noopener">Facebook</a>
-    {BOOKSY_FOOT}
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="brand">BAD&nbsp;ANGEL</div>
+        <p class="tag">{P('foot_tag')}</p>
+        <div class="soc">
+          <a href="{IG}" target="_blank" rel="noopener">Instagram</a>
+          <a href="{FB}" target="_blank" rel="noopener">Facebook</a>
+          {BOOKSY_FOOT}
+        </div>
+      </div>
+      <div class="col">
+        <h5>{P('foot_menu')}</h5>
+        <a href="{U()}#uslugi">{P('nav_services')}</a>
+        <a href="{U('portfolio.html')}">{P('nav_portfolio')}</a>
+        <a href="{U('kalkulator.html')}">{P('nav_calc')}</a>
+        <a href="{U()}#zespol">{P('nav_team')}</a>
+        <a href="{U()}#opinie">{P('nav_reviews')}</a>
+      </div>
+      <div class="col">
+        <h5>{P('nav_services')}</h5>
+        {svc_links}
+      </div>
+      <div class="col">
+        <h5>{P('nav_contact')}</h5>
+        <span>aleja Wyzwolenia 5/10</span>
+        <span>70-552 Szczecin</span>
+        <span>{P('hours_daily')} 09:00 – 20:00</span>
+        <a href="{MAPS_DIR}" target="_blank" rel="noopener">{P('btn_route')} →</a>
+        <a href="{BOOK}" target="_blank" rel="noopener">{P('contact_book')} →</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Salon Urody BAD ANGEL · aleja Wyzwolenia 5/10, Szczecin</span>
+      <span>{P('hero_eyebrow')}</span>
+    </div>
   </div>
-  <small>© 2026 Salon Urody BAD ANGEL · aleja Wyzwolenia 5/10, Szczecin</small>
 </footer>
 
 <button class="to-top" id="toTop" aria-label="Do góry">↑</button>
@@ -1179,61 +703,74 @@ def category_card_image(slug, fallback_grad):
     return bg(f"assets/usluga-{slug}.jpg", fallback_grad)
 
 
-HERO_ARCH = ["assets/gallery/manicure/41.jpg", "assets/gallery/makijaz/08.jpg", "assets/gallery/rzesy/03.jpg",
-             "assets/gallery/manicure/33.jpg", "assets/gallery/makijaz/05.jpg"]
-
-
-def hero_arch_html():
-    """Okno-luk w hero: prace salonu przenikaja sie co kilka sekund (CSS)."""
-    files = [f for f in HERO_ARCH if os.path.exists(os.path.join(ROOT, f))]
-    n = len(files)
-    lazy = 'loading="lazy" '
-    return "".join(
-        f'<img src="/{f}" alt="" decoding="async" {"" if k == 0 else lazy}'
-        f'style="animation-delay:{k * 5}s;--n:{n}">' for k, f in enumerate(files))
-
-
 def has_photo(m):
     """' noph' gdy mistrzyni nie ma jeszcze zdjecia — wtedy pokazujemy inicjal."""
     return "" if os.path.exists(os.path.join(ROOT, f"assets/mistrz-{m['slug']}.jpg")) else " noph"
 
 
+def lookbook_files():
+    """Miniatury 500x625 do paska prac na glownej (assets/look, generowane
+    z galerii recznie — CI nie ma PIL, wiec nie robimy ich w buildzie)."""
+    return [os.path.relpath(f, ROOT) for f in sorted(glob.glob(os.path.join(ROOT, "assets", "look", "*.jpg")))]
+
+
+def h2(a_key, b_key, cls="h2"):
+    """Naglowek redakcyjny: czesc a zwykla, czesc b kursywa w zlocie."""
+    return f'<h2 class="{cls}">{P(a_key)} <em>{P(b_key)}</em></h2>'
+
+
+HERO_IMG = "assets/gallery/makijaz/02.jpg"
+MAPS_DIR = ("https://www.google.com/maps/dir/?api=1&destination="
+            "Salon+Urody+BAD+ANGEL,+aleja+Wyzwolenia+5%2F10,+70-552+Szczecin")
+
+
 def build_index():
-    arch = hero_arch_html()
     cards = ""
-    grads = ["linear-gradient(150deg,#26201d,#0a0a0c)", "linear-gradient(150deg,#1d2226,#0a0a0c)",
-             "linear-gradient(150deg,#231d24,#0a0a0c)", "linear-gradient(150deg,#20261f,#0a0a0c)"]
+    grads = ["linear-gradient(150deg,#2a211c,#0c0a09)", "linear-gradient(150deg,#221d1a,#0c0a09)"]
     for i, c in enumerate(CATEGORIES):
         g = grads[i % len(grads)]
-        s = c['slug']
-        surl = U(f"usluga-{s}.html")
+        sl = c['slug']
         cards += f"""
-        <a class="card" href="{surl}">
-          <div class="thumb" style="{category_card_image(s, g)}"></div>
+        <a class="card reveal" href="{U(f'usluga-{sl}.html')}">
+          <div class="thumb" style="{category_card_image(sl, g)}"><span class="tag">{P(f"cat_{sl}_tag") or c['tag']}</span></div>
           <div class="cap">
-            <h3 data-i18n="cat_{s}_name">{P(f"cat_{s}_name") or c['name']}</h3>
-            <div class="price">{len(c['items'])} <span data-i18n="unit_uslug">{P('unit_uslug')}</span> · {c['items'][0][3]}</div>
-            <div class="go" data-i18n="card_cta">{P('card_cta')}</div>
+            <h3>{P(f"cat_{sl}_name") or c['name']}</h3>
+            <p class="lead">{P(f"cat_{sl}_lead") or c['lead']}</p>
+            <div class="price"><span>{len(c['items'])} {P('unit_uslug')}</span><span class="go" aria-hidden="true"></span></div>
           </div>
         </a>"""
 
+    cat_names = {c["slug"]: (P(f"cat_{c['slug']}_name") or c["name"]) for c in CATEGORIES}
     members = ""
     for m in MASTERS:
-        murl = U("mistrz-" + m['slug'] + ".html")
-        mrole = P("role_" + m['slug']) or m['role']
+        chips = "".join(f"<span>{cat_names[x]}</span>" for x in m.get("serves", []) if x in cat_names)
         members += f"""
-        <a class="member" href="{murl}">
-          <div class="ph{has_photo(m)}" data-i="{m['name'][0]}" style="{bg('assets/mistrz-'+m['slug']+'.jpg','linear-gradient(160deg,#2a1820,#110b0f)')}"></div>
-          <h4>{m['name']}</h4><span data-i18n="role_{m['slug']}">{mrole}</span>
+        <a class="member reveal" href="{U('mistrz-' + m['slug'] + '.html')}">
+          <div class="ph{has_photo(m)}" data-i="{m['name'][0]}" style="{bg('assets/mistrz-'+m['slug']+'.jpg','linear-gradient(160deg,#2a1820,#0c0a09)')}"></div>
+          <div class="info">
+            <h4>{m['name']}</h4>
+            <div class="role">{P("role_" + m['slug']) or m['role']}</div>
+            <div class="chips">{chips}</div>
+            <span class="arrow-link more">{P('btn_profile')}</span>
+          </div>
         </a>"""
 
-    ALL_REVIEWS_BTN = (f'<div class="btns" style="margin-top:48px"><a class="btn ghost" href="{BOOKSY}" target="_blank" '
-                       f'rel="noopener" data-i18n="all_reviews">{P("all_reviews")}</a></div>') if BOOKSY_ON else ""
     rv = ""
     for i, r in enumerate(REVIEWS):
         rv += f"""
-        <div class="review"><div class="stars">★★★★★</div><p>„<span data-i18n="rev{i}_text">{P(f'rev{i}_text')}</span>”</p>
-          <div class="who"><b>{r['who']}</b> · <span data-i18n="rev{i}_svc">{P(f'rev{i}_svc')}</span></div></div>"""
+        <div class="review reveal"><div class="stars">★★★★★</div><p>„{P(f'rev{i}_text')}”</p>
+          <div class="who"><b>{r['who']}</b> · {P(f'rev{i}_svc')}</div></div>"""
+
+    ALL_REVIEWS_BTN = (f'<div class="btns" style="justify-content:flex-start;margin-top:30px"><a class="btn ghost" href="{BOOKSY}" target="_blank" '
+                       f'rel="noopener">{P("all_reviews")}</a></div>') if BOOKSY_ON else ""
+    look = "".join(
+        f'<a href="{U("portfolio.html")}" tabindex="-1"><img src="/{f}" alt="" decoding="async" width="500" height="625"></a>'
+        for f in lookbook_files())
+    ticker = "".join(f'<a href="{U("usluga-" + c["slug"] + ".html")}">{cat_names[c["slug"]]}</a>' for c in CATEGORIES)
+    faq_items = "".join(
+        f'<div class="faq-item"><button class="faq-q">{P(f"faq_q{k}")}</button>'
+        f'<div class="faq-a"><p>{P(f"faq_a{k}")}</p></div></div>'
+        for k in range(4) if f"faq_q{k}" in I18N)
 
     jsonld = {
         "@context": "https://schema.org",
@@ -1271,129 +808,159 @@ def build_index():
     html += header_html("")
     html += f"""
 <main>
-  <section class="hero2" id="hero">
-    <div class="h-copy">
-      <div class="eyebrow" data-i18n="hero_eyebrow">{P('hero_eyebrow')}</div>
-      <div class="h-mark">
-        <span class="halo" aria-hidden="true"></span>
-        <img class="logo" src="/assets/logo-tight.png" alt="BAD ANGEL Beauty Salon" width="898" height="226">
-      </div>
-      <div class="rating"><span class="stars">{STARS}</span> &nbsp;<span data-i18n="hero_rating">{P('hero_rating')}</span></div>
-      <div class="btns">
-        <a class="btn solid" href="{BOOK}" target="_blank" rel="noopener" data-i18n="btn_book_visit">{P('btn_book_visit')}</a>
-        <a class="btn ghost" href="#uslugi" data-i18n="btn_see_services">{P('btn_see_services')}</a>
+  <section class="hx" id="hero">
+    <div class="hx-media"><img src="/{HERO_IMG}" alt="Makijaż — Salon Urody BAD ANGEL Szczecin" fetchpriority="high"></div>
+    <div class="hx-inner">
+      <div class="hx-copy">
+        <span class="open-badge" data-open-badge></span>
+        <div class="eyebrow">{P('hero_eyebrow')}</div>
+        <h1 class="display">{P('hx_title_a')} <em>{P('hx_title_b')}</em></h1>
+        <p class="hx-sub">{P('hx_sub')}</p>
+        <div class="btns">
+          <a class="btn solid" href="{BOOK}" target="_blank" rel="noopener">{P('btn_book_visit')}</a>
+          <a class="btn ghost" href="#uslugi">{P('btn_prices')}</a>
+        </div>
+        <div class="hx-proof">
+          <div class="num">{RATING}</div>
+          <div class="lbl"><span class="stars">{STARS}</span>{P('hero_rating')}</div>
+          <div class="sep"></div>
+          <div class="lbl"><b>aleja Wyzwolenia 5/10</b><br>09:00 – 20:00 · {P('hours_daily')}</div>
+        </div>
       </div>
     </div>
-    <div class="h-arch" aria-hidden="true">{arch}</div>
   </section>
 
-  <section class="block" id="uslugi" style="background:var(--night-2)">
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">{ticker}{ticker}</div></div>
+
+  <section class="block" id="uslugi">
     <div class="wrap">
-      <div class="section-head reveal"><h2 data-i18n="sec_services_title">{P('sec_services_title')}</h2><p data-i18n="sec_services_sub">{P('sec_services_sub')}</p></div>
+      <div class="sh reveal">
+        {h2('svc_h_a', 'svc_h_b')}
+        <div><p>{P('svc_p')}</p><a class="arrow-link" href="{U('kalkulator.html')}">{P('svc_calc_link')}</a></div>
+      </div>
       <div class="grid">{cards}</div>
     </div>
   </section>
 
   <section class="split reveal">
-    <div class="media" style="{bg('assets/feature-nails.jpg','linear-gradient(135deg,#1c1c22,#0a0a0c)')}"></div>
+    <div class="media" style="{bg('assets/feature-nails.jpg','linear-gradient(135deg,#221c19,#0c0a09)')}"></div>
     <div class="body">
       <div class="eyebrow">Manicure &amp; Nails</div>
-      <h2 data-i18n="feat1_title">{P('feat1_title')}</h2>
-      <p data-i18n="feat1_text">{P('feat1_text')}</p>
-      <div class="btns"><a class="btn ghost" href="{U('usluga-manicure.html')}" data-i18n="btn_see_services">{P('btn_see_services')}</a></div>
+      <h2>{P('feat1_title')}</h2>
+      <p>{P('feat1_text')}</p>
+      <div class="btns"><a class="btn ghost" href="{U('usluga-manicure.html')}">{P('btn_prices')}</a></div>
     </div>
   </section>
-  <section class="split reveal">
+  <section class="split rev reveal" style="padding-top:0">
+    <div class="media" style="{bg('assets/feature-lashes.jpg','linear-gradient(135deg,#221c19,#0c0a09)')}"></div>
     <div class="body">
-      <div class="eyebrow" data-i18n="feat2_eyebrow">{P('feat2_eyebrow')}</div>
-      <h2 data-i18n="feat2_title">{P('feat2_title')}</h2>
-      <p data-i18n="feat2_text">{P('feat2_text')}</p>
-      <div class="btns"><a class="btn ghost" href="{U('usluga-rzesy.html')}" data-i18n="btn_see_services">{P('btn_see_services')}</a></div>
+      <div class="eyebrow">{P('feat2_eyebrow')}</div>
+      <h2>{P('feat2_title')}</h2>
+      <p>{P('feat2_text')}</p>
+      <div class="btns"><a class="btn ghost" href="{U('usluga-rzesy.html')}">{P('btn_prices')}</a></div>
     </div>
-    <div class="media" style="{bg('assets/feature-lashes.jpg','linear-gradient(135deg,#221a1f,#0a0a0c)')}"></div>
   </section>
 
-  <section class="block" id="efekty" style="background:var(--night-2)">
+  <section class="block" id="efekty" style="background:var(--bg-2)">
     <div class="wrap">
-      <div class="section-head reveal"><h2 data-i18n="ba_title">{P('ba_title')}</h2><p data-i18n="ba_sub">{P('ba_sub')}</p></div>
+      <div class="sh reveal">{h2('ba_h_a', 'ba_h_b')}<p>{P('ba_sub')}</p></div>
       <div class="ba-pair">
         <figure class="ba-item reveal">
           <div class="ba" id="baSlider">
             <div class="ba-img ba-before" style="background-image:url('/assets/ba2-before.jpg')"></div>
             <div class="ba-img ba-after" style="background-image:url('/assets/ba2-after.jpg')"></div>
-            <span class="ba-tag l" data-i18n="ba_before">{P('ba_before')}</span>
-            <span class="ba-tag r" data-i18n="ba_after">{P('ba_after')}</span>
+            <span class="ba-tag l">{P('ba_before')}</span>
+            <span class="ba-tag r">{P('ba_after')}</span>
             <div class="ba-line"></div>
             <div class="ba-handle" aria-label="{P('ba_handle_label')}">⇄</div>
           </div>
-          <figcaption data-i18n="ba_cap_brwi">{P('ba_cap_brwi')}</figcaption>
+          <figcaption>{P('ba_cap_brwi')}</figcaption>
         </figure>
         <figure class="ba-item reveal">
           <div class="ba" id="baSlider2">
             <div class="ba-img ba-before" style="background-image:url('/assets/ba-before.jpg')"></div>
             <div class="ba-img ba-after" style="background-image:url('/assets/ba-after.jpg')"></div>
-            <span class="ba-tag l" data-i18n="ba_before">{P('ba_before')}</span>
-            <span class="ba-tag r" data-i18n="ba_after">{P('ba_after')}</span>
+            <span class="ba-tag l">{P('ba_before')}</span>
+            <span class="ba-tag r">{P('ba_after')}</span>
             <div class="ba-line"></div>
             <div class="ba-handle" aria-label="{P('ba_handle_label')}">⇄</div>
           </div>
-          <figcaption data-i18n="ba_cap_blizny">{P('ba_cap_blizny')}</figcaption>
+          <figcaption>{P('ba_cap_blizny')}</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <section class="block" id="zespol" style="background:var(--night)">
+  <section class="block" id="zespol">
     <div class="wrap">
-      <div class="section-head reveal"><h2 data-i18n="sec_team_title">{P('sec_team_title')}</h2><p data-i18n="sec_team_sub">{P('sec_team_sub')}</p></div>
+      <div class="sh reveal">{h2('team_h_a', 'team_h_b')}<p>{P('sec_team_sub')}</p></div>
       <div class="team">{members}</div>
     </div>
   </section>
 
-  <section class="block" id="opinie" style="background:var(--night-2)">
-    <div class="wrap">
-      <div class="section-head reveal"><h2 data-i18n="sec_reviews_title">{P('sec_reviews_title')}</h2><p><span class="stars">{STARS}</span> &nbsp;<span data-i18n="sec_reviews_sub">{P('sec_reviews_sub')}</span></p></div>
+  <section class="block" id="prace" style="background:var(--bg-2);padding-bottom:110px">
+    <div class="wrap"><div class="sh center reveal">{h2('look_h_a', 'look_h_b')}</div></div>
+    <div class="look">
+      <div class="look-row">{look}{look}</div>
+    </div>
+    <div class="look-cta"><a class="btn ghost" href="{U('portfolio.html')}">{P('look_btn')}</a></div>
+  </section>
+
+  <section class="block rev-band" id="opinie">
+    <div class="wrap rev-wrap">
+      <div class="rev-score reveal">
+        {h2('rev_h_a', 'rev_h_b')}
+        <div class="num">{RATING}</div>
+        <span class="stars">{STARS}</span>
+        <p>{P('sec_reviews_sub')}</p>
+        {ALL_REVIEWS_BTN}
+      </div>
       <div class="reviews">{rv}</div>
-      {ALL_REVIEWS_BTN}
     </div>
   </section>
 
-  <section class="block" id="faq" style="background:var(--night-2)">
+  <section class="block" id="faq">
+    <div class="wrap faq-split">
+      <h2 class="h2 reveal">{P('faq_title')}. <em>{P('faq_h_b')}</em></h2>
+      <div class="faq">{faq_items}</div>
+    </div>
+  </section>
+
+  <section class="block" id="kontakt" style="background:var(--bg-2)">
     <div class="wrap">
-      <div class="section-head reveal"><h2 data-i18n="faq_title">{P('faq_title')}</h2></div>
-      <div class="faq">
-        <div class="faq-item"><button class="faq-q" data-i18n="faq_q0">{P('faq_q0')}</button><div class="faq-a"><p data-i18n="faq_a0">{P('faq_a0')}</p></div></div>
-        <div class="faq-item"><button class="faq-q" data-i18n="faq_q1">{P('faq_q1')}</button><div class="faq-a"><p data-i18n="faq_a1">{P('faq_a1')}</p></div></div>
-        <div class="faq-item"><button class="faq-q" data-i18n="faq_q2">{P('faq_q2')}</button><div class="faq-a"><p data-i18n="faq_a2">{P('faq_a2')}</p></div></div>
-        <div class="faq-item"><button class="faq-q" data-i18n="faq_q3">{P('faq_q3')}</button><div class="faq-a"><p data-i18n="faq_a3">{P('faq_a3')}</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="share" style="background:var(--night)">
-    <div class="wrap" style="text-align:center">
-      <div class="section-head reveal"><h2 data-i18n="share_title">{P('share_title')}</h2><p data-i18n="share_sub">{P('share_sub')}</p></div>
-      <div class="share-row">
-        <a class="js-share" data-net="wa" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="js-share" data-net="tg" target="_blank" rel="noopener">Telegram</a>
-        <a class="js-share" data-net="fb" target="_blank" rel="noopener">Facebook</a>
-        <button class="js-copy" data-i18n="share_copy">{P('share_copy')}</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="kontakt" style="background:var(--night)">
-    <div class="wrap">
-      <div class="section-head reveal"><h2 data-i18n="sec_contact_title">{P('sec_contact_title')}</h2><p data-i18n="sec_contact_sub">{P('sec_contact_sub')}</p></div>
+      <div class="sh reveal"><h2 class="h2">{P('sec_contact_title')}. <em>{P('contact_h_b')}</em></h2></div>
       <div class="contact-grid">
-        <div>
-          <div class="info-row"><div class="k" data-i18n="contact_addr_label">{P('contact_addr_label')}</div><div class="v" data-i18n-html="contact_addr_value">{P('contact_addr_value')}</div></div>
-          <div class="info-row"><div class="k" data-i18n="contact_hours_label">{P('contact_hours_label')}</div><div class="v" data-i18n-html="contact_hours_value">{P('contact_hours_value')}</div><span class="open-badge" data-open-badge></span></div>
-          <div class="info-row"><div class="k" data-i18n="contact_amen_label">{P('contact_amen_label')}</div><div class="v" data-i18n="contact_amen_value">{P('contact_amen_value')}</div></div>
-          <div class="btns" style="justify-content:flex-start;padding:0;margin-top:34px"><a class="btn solid" href="{BOOK}" target="_blank" rel="noopener" data-i18n="contact_book">{P('contact_book')}</a></div>
+        <div class="contact-card reveal">
+          <div class="info-row"><div class="k">{P('contact_addr_label')}</div><div class="v">{P('contact_addr_value')}</div></div>
+          <div class="info-row"><div class="k">{P('contact_hours_label')}</div>
+            <div class="hours"><span>{P('hours_daily')}</span><b>09:00 – 20:00</b></div>
+            <span class="open-badge" data-open-badge style="margin-top:14px"></span></div>
+          <div class="info-row"><div class="k">{P('contact_amen_label')}</div><div class="v">{P('contact_amen_value')}</div></div>
+          <div class="btns">
+            <a class="btn solid" href="{BOOK}" target="_blank" rel="noopener">{P('contact_book')}</a>
+            <a class="btn ghost" href="{MAPS_DIR}" target="_blank" rel="noopener">{P('btn_route')}</a>
+          </div>
+          <div class="share-mini" id="share">
+            <div class="k">{P('share_title')}</div>
+            <div class="share-row">
+              <a class="js-share" data-net="wa" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="js-share" data-net="tg" target="_blank" rel="noopener">Telegram</a>
+              <a class="js-share" data-net="fb" target="_blank" rel="noopener">Facebook</a>
+              <button class="js-copy">{P('share_copy')}</button>
+            </div>
+          </div>
         </div>
-        <div class="map"><iframe loading="lazy" src="https://www.google.com/maps?q=aleja+Wyzwolenia+5,+Szczecin&output=embed"></iframe></div>
+        <div class="map reveal"><iframe loading="lazy" title="Mapa — aleja Wyzwolenia 5/10, Szczecin" src="https://www.google.com/maps?q=aleja+Wyzwolenia+5,+Szczecin&output=embed"></iframe></div>
       </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2 class="h2 reveal">{P('cta_h_a')} <em>{P('cta_h_b')}</em></h2>
+    <p>{P('cta_p')}</p>
+    <div class="btns">
+      <a class="btn solid" href="{BOOK}" target="_blank" rel="noopener">{P('btn_book_visit')}</a>
+      <a class="btn ghost" href="{U('kalkulator.html')}">{P('nav_calc')}</a>
     </div>
   </section>
 </main>"""
@@ -1566,13 +1133,13 @@ def build_service(c):
     <div class="scrim"></div>
     <div class="crumbs"><a href="{U()}" data-i18n="crumb_home">{P('crumb_home')}</a> &nbsp;/&nbsp; <a href="{U()}#uslugi" data-i18n="nav_services">{P('nav_services')}</a> &nbsp;/&nbsp; <span data-i18n="cat_{c['slug']}_name">{cname}</span></div>
     <div class="inner">
-      <div class="eyebrow" data-i18n="cat_{c['slug']}_tag">{c['tag']}</div>
+      <div class="eyebrow" data-i18n="cat_{c['slug']}_tag">{P(f"cat_{c['slug']}_tag") or c['tag']}</div>
       <h1 data-i18n="cat_{c['slug']}_name">{cname} {P('seo_in_szczecin')}</h1>
-      <p class="lead" data-i18n="cat_{c['slug']}_lead">{c['lead']}</p>
+      <p class="lead" data-i18n="cat_{c['slug']}_lead">{P(f"cat_{c['slug']}_lead") or c['lead']}</p>
     </div>
   </section>
 
-  <section class="intro-band"><p data-i18n="cat_{c['slug']}_intro">{c['intro']}</p></section>
+  <section class="intro-band"><p data-i18n="cat_{c['slug']}_intro">{cintro}</p></section>
 
   <section class="pricelist">
     {rows}
@@ -1802,7 +1369,7 @@ def build_master(m):
     html += header_html(f"mistrz-{m['slug']}.html")
     html += f"""
 <main>
-  <div class="crumbs" style="position:relative;top:96px;margin:0 auto;max-width:1100px;padding:0 24px">
+  <div class="crumbs">
     <a href="{U()}" data-i18n="crumb_home">{P('crumb_home')}</a> &nbsp;/&nbsp; <a href="{U()}#zespol" data-i18n="nav_team">{P('nav_team')}</a> &nbsp;/&nbsp; {m['name']}
   </div>
   <section class="master">
