@@ -87,7 +87,7 @@ def A(path):
     return "/" + path.lstrip("/")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VER = "18"  # cache-busting wersja dla styles.css / translations.js / app.js
+VER = "19"  # cache-busting wersja dla styles.css / translations.js / app.js
 BOOKSY = "https://badangel86.booksy.com/a/"
 # Numer telefonu — mocny sygnal lokalny (NAP) dla Google. Uzupelnic!
 PHONE = ""
@@ -280,16 +280,21 @@ CSS = """
 :root{
   /* Neutrale ciepłe, dobrane pod złoty wordmark — czyste #fff na #000 czytało się
      jak dowolny ciemny szablon i wychłodzało logo. */
-  --black:#08080a;--ink-2:#0e0e11;--white:#f4f1ea;--grey:#8d8880;
-  --gold:#c2a066;--line:rgba(244,241,234,.11);
-  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-  --serif:'Cormorant Garamond',Georgia,serif;
+  /* Motyw "Nokturn" (2026-12): czern podbita sliwka zamiast neutralnej, perla
+     zamiast bieli, lakier (czerwien z portfolio paznokci) tylko na glownym CTA. */
+  --night:#110b0f;--night-2:#160e13;--velvet:#1d1318;--velvet-2:#26181f;--wine:#3c1322;
+  --lacquer:#c41e3a;--lacquer-2:#dc2d4b;--champagne:#d4b98f;
+  --pearl:#f3eae6;--pearl-dim:#cdbfc2;--mist:#a1919a;--mist-dim:#6f6167;
+  --black:var(--night);--ink-2:var(--velvet);--white:var(--pearl);--grey:var(--mist);
+  --gold:var(--champagne);--line:rgba(243,234,230,.10);
+  --sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --serif:'Forum','Cormorant Garamond',Georgia,serif;
   /* jedna skala odstępów — sekcje wcześniej miały przypadkowe wartości */
   --sp-1:8px;--sp-2:16px;--sp-3:28px;--sp-4:48px;--sp-5:80px;--sp-6:120px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--white);background:#000;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--sans);color:var(--white);background:var(--night);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 
@@ -299,9 +304,9 @@ img{display:block;max-width:100%}
 header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
   padding:18px 28px;transition:background .4s,box-shadow .4s;color:var(--white)}
 header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(6,6,8,.72),rgba(6,6,8,.28) 62%,transparent);transition:opacity .4s}
+  background:linear-gradient(180deg,rgba(17,11,15,.72),rgba(17,11,15,.28) 62%,transparent);transition:opacity .4s}
 header.solid::before{opacity:0}
-header.solid{background:rgba(8,8,10,.86);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+header.solid{background:rgba(17,11,15,.86);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 header .brand{font-family:var(--serif);font-size:22px;letter-spacing:.32em;font-weight:500;padding-left:.32em}
 header nav{display:flex;gap:30px}
 header nav a{font-size:13px;font-weight:500;letter-spacing:.02em;padding:6px 4px;opacity:.95;transition:opacity .2s}
@@ -319,7 +324,7 @@ header nav a:hover{opacity:.6}
 .drawer .lang-switch a.active{opacity:1;text-decoration:none;background:var(--white);color:#111;border-color:var(--white)}
 .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0}
 .burger span{width:22px;height:2px;background:currentColor;display:block}
-.drawer{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.97);backdrop-filter:blur(8px);
+.drawer{position:fixed;inset:0;z-index:200;background:rgba(17,11,15,.97);backdrop-filter:blur(8px);
   display:flex;flex-direction:column;padding:80px 28px 40px;transform:translateX(100%);
   transition:transform .45s cubic-bezier(.6,0,.2,1)}
 .drawer.open{transform:translateX(0)}
@@ -338,68 +343,7 @@ header nav a:hover{opacity:.6}
 
 .eyebrow{font-size:12px;letter-spacing:.36em;text-transform:uppercase;opacity:.72;margin-bottom:20px}
 .wrap{max-width:1200px;margin:0 auto}
-.stars{color:#e9c46a;letter-spacing:2px}
-
-/* HERO (home) */
-.panel{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
-.panel .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
-#hero .bg{background:radial-gradient(120% 90% at 50% 0%,#2a2a2e 0%,#141416 45%,#000 100%)}
-#hero .bg::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(60% 55% at 50% 42%,rgba(190,195,205,.16),transparent 60%),
-  radial-gradient(40% 40% at 72% 60%,rgba(150,160,180,.10),transparent 70%)}
-#hero.has-photo .bg{background:none}
-#hero .photo{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
-#hero .scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.25) 40%,rgba(0,0,0,.75))}
-.monogram{font-family:var(--serif);font-size:clamp(140px,34vw,420px);line-height:.8;font-weight:300;letter-spacing:-.04em;
-  background:linear-gradient(180deg,#eef1f6,#aeb4c0 40%,#6a6f7a 60%,#e6e9ef);-webkit-background-clip:text;background-clip:text;color:transparent;
-  opacity:.9;position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);z-index:-1;filter:drop-shadow(0 8px 40px rgba(0,0,0,.6));pointer-events:none}
-#hero.has-photo .monogram{display:none}
-#hero .logo{width:min(680px,86vw);margin:0 auto;filter:drop-shadow(0 6px 30px rgba(0,0,0,.5))}
-
-/* ŚCIANA PRAC — sygnaturowy element strony głównej.
-   Zamiast pustego czarnego gradientu tłem hero są prawdziwe zdjęcia z salonu:
-   trzy kolumny przesuwające się w różnym tempie. Tylko desktop — na telefonie
-   zostaje lekki gradient, żeby nie psuć LCP. */
-#hero .wall{position:absolute;inset:-10% -2%;z-index:-3;display:none;grid-template-columns:repeat(5,1fr);gap:8px}
-#hero .wall .col{display:flex;flex-direction:column;gap:8px;will-change:transform;animation:wallDrift 78s linear infinite}
-#hero .wall .col:nth-child(2){animation-duration:104s;animation-direction:reverse}
-#hero .wall .col:nth-child(3){animation-duration:88s}
-#hero .wall .col:nth-child(4){animation-duration:118s;animation-direction:reverse}
-#hero .wall .col:nth-child(5){animation-duration:94s}
-#hero .wall img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;filter:grayscale(.18) contrast(1.03)}
-@keyframes wallDrift{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-#hero.has-wall .wall{display:grid}
-/* Scrim: najciemniej w środku, pod wordmarkiem — na brzegach prace zostają widoczne.
-   Odwrotnie niż intuicja podpowiada; jaśniejszy środek zabijał czytelność logo. */
-#hero.has-wall .bg{background:
-  radial-gradient(52% 42% at 50% 47%,rgba(8,8,10,.97) 0%,rgba(8,8,10,.93) 52%,rgba(8,8,10,.5) 100%),
-  radial-gradient(120% 100% at 50% 50%,transparent 40%,rgba(8,8,10,.55) 100%),
-  linear-gradient(180deg,rgba(8,8,10,.92) 0%,rgba(8,8,10,.34) 30%,rgba(8,8,10,.34) 68%,rgba(8,8,10,.96) 100%)}
-#hero.has-wall .bg::after{content:none}
-@media (min-width:1500px){#hero .wall{grid-template-columns:repeat(6,1fr)}}
-@media (max-width:1100px){#hero .wall{grid-template-columns:repeat(4,1fr)}}
-/* Telefon: ściana zostaje, ale w dwóch kolumnach. Kolumny 3-5 są display:none,
-   więc przeglądarka nie ściąga ich zdjęć (obrazki mają loading=lazy) — na
-   telefonie dociąga się 8 miniatur zamiast 20. */
-@media (max-width:860px){
-  #hero .wall{grid-template-columns:repeat(2,1fr);gap:6px;inset:-6% -4%}
-  #hero .wall .col:nth-child(n+3){display:none}
-  #hero.has-wall .bg{background:
-    radial-gradient(64% 34% at 50% 44%,rgba(8,8,10,.96) 0%,rgba(8,8,10,.9) 60%,rgba(8,8,10,.62) 100%),
-    linear-gradient(180deg,rgba(8,8,10,.94) 0%,rgba(8,8,10,.5) 26%,rgba(8,8,10,.5) 62%,rgba(8,8,10,.97) 100%)}
-}
-
-/* Jeden wyśrodkowany stos zamiast top/bottom — wcześniej logo trzymało się góry,
-   przyciski dna, a między nimi zostawało ~450px pustki. */
-.panel{justify-content:center;gap:0}
-.panel .top{padding-top:96px}
-.panel .bottom{padding-top:var(--sp-4);padding-bottom:0;width:100%}
-#hero .cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;
-  align-items:center;gap:8px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--grey)}
-#hero .cue i{display:block;width:1px;height:42px;background:linear-gradient(180deg,var(--gold),transparent);animation:cueDrop 2.6s ease-in-out infinite}
-@keyframes cueDrop{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
-.panel h1{font-family:var(--serif);font-size:clamp(48px,9vw,104px);font-weight:400;letter-spacing:.02em;line-height:1.02}
-#hero .rating{margin-top:14px;font-size:14px;letter-spacing:.06em;opacity:.9}
+.stars{color:var(--champagne);letter-spacing:2px}
 
 /* SECTION headers */
 .section-head{text-align:center;margin-bottom:var(--sp-5)}
@@ -435,9 +379,9 @@ section.block{padding:var(--sp-6) 24px}
 /* SPLIT */
 .split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:90vh}
 .split .media{background-size:cover;background-position:center;min-height:60vh}
-.split .body{display:flex;flex-direction:column;justify-content:center;padding:8vw;background:#0b0b0c}
+.split .body{display:flex;flex-direction:column;justify-content:center;padding:8vw;background:var(--night-2)}
 .split .body h2{font-family:var(--serif);font-size:clamp(34px,4.4vw,56px);font-weight:400;line-height:1.05}
-.split .body p{margin-top:20px;color:#b9b9bf;font-weight:300;line-height:1.7;font-size:15px}
+.split .body p{margin-top:20px;color:var(--pearl-dim);font-weight:300;line-height:1.7;font-size:15px}
 .split .body .btns{justify-content:flex-start;padding:0;margin-top:34px}
 
 /* TEAM */
@@ -445,23 +389,23 @@ section.block{padding:var(--sp-6) 24px}
 .member{text-align:center;text-decoration:none;display:block;transition:transform .3s}
 .member:hover{transform:translateY(-4px)}
 .member .ph{aspect-ratio:3/4;border-radius:8px;background-size:cover;background-position:center;
-  background-color:#16161a;border:1px solid var(--line);position:relative}
+  background-color:var(--velvet);border:1px solid var(--line);position:relative}
 .member .ph::after{content:attr(data-i);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-family:var(--serif);font-size:64px;color:#33333b;z-index:-1}
+  font-family:var(--serif);font-size:64px;color:var(--mist-dim);z-index:-1}
 .member h4{font-family:var(--serif);font-size:24px;font-weight:400;margin-top:18px}
 .member span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 
 /* REVIEWS */
 .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
-.review{border:1px solid var(--line);border-radius:6px;padding:32px;background:#0d0d0f}
-.review p{margin-top:16px;font-weight:300;line-height:1.6;color:#cfcfd4;font-size:15px}
+.review{border:1px solid var(--line);border-radius:6px;padding:32px;background:var(--velvet)}
+.review p{margin-top:16px;font-weight:300;line-height:1.6;color:var(--pearl-dim);font-size:15px}
 .review .who{margin-top:22px;font-size:13px;color:var(--grey)}
 .review .who b{color:#fff;font-weight:500}
 
 /* CONTACT */
 .contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;margin-top:56px;align-items:start}
 .info-row{padding:22px 0;border-bottom:1px solid var(--line)}
-.info-row .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#5f5f66}
+.info-row .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist-dim)}
 .info-row .v{font-size:17px;font-weight:300;margin-top:8px;line-height:1.5}
 .map{aspect-ratio:1/1;border-radius:8px;overflow:hidden;border:1px solid var(--line);filter:grayscale(1) contrast(1.05) brightness(.85);transition:filter .4s}
 .map:hover{filter:grayscale(0)}
@@ -474,19 +418,19 @@ section.block{padding:var(--sp-6) 24px}
 .subhero .inner{padding:0 24px 60px;max-width:1200px;margin:0 auto;width:100%}
 .subhero .eyebrow{margin-bottom:14px}
 .subhero h1{font-family:var(--serif);font-size:clamp(40px,7vw,84px);font-weight:400;line-height:1}
-.subhero .lead{margin-top:16px;font-size:18px;font-weight:300;color:#cfcfd4;max-width:640px}
-.crumbs{position:absolute;top:96px;left:24px;z-index:2;font-size:12px;letter-spacing:.1em;color:#cfcfd4}
+.subhero .lead{margin-top:16px;font-size:18px;font-weight:300;color:var(--pearl-dim);max-width:640px}
+.crumbs{position:absolute;top:96px;left:24px;z-index:2;font-size:12px;letter-spacing:.1em;color:var(--pearl-dim)}
 .crumbs a{opacity:.8}.crumbs a:hover{opacity:1;text-decoration:underline}
 
 /* PRICE LIST */
-.intro-band{padding:80px 24px;text-align:center;background:#0b0b0c}
-.intro-band p{max-width:720px;margin:0 auto;font-size:19px;font-weight:300;line-height:1.7;color:#cbcbd1}
+.intro-band{padding:80px 24px;text-align:center;background:var(--night-2)}
+.intro-band p{max-width:720px;margin:0 auto;font-size:19px;font-weight:300;line-height:1.7;color:var(--pearl-dim)}
 .pricelist{max-width:900px;margin:0 auto;padding:20px 24px 100px}
 .price-item{display:flex;align-items:center;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
 .price-item .txt{flex:1;min-width:0}
 .price-item h3{font-family:var(--serif);font-size:23px;font-weight:400}
 .price-item .desc{color:var(--grey);font-weight:300;font-size:14px;margin-top:6px;line-height:1.5}
-.price-item .dur{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#5f5f66;margin-top:8px}
+.price-item .dur{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist-dim);margin-top:8px}
 .price-item .amt{font-family:var(--serif);font-size:24px;white-space:nowrap}
 .price-item .book{white-space:nowrap}
 
@@ -501,21 +445,21 @@ section.block{padding:var(--sp-6) 24px}
 
 /* MASTER PAGE */
 .master{display:grid;grid-template-columns:1fr 1fr;gap:64px;max-width:1100px;margin:0 auto;padding:120px 24px;align-items:start}
-.master .portrait{aspect-ratio:3/4;border-radius:10px;background-size:cover;background-position:center;background-color:#16161a;border:1px solid var(--line);position:sticky;top:110px}
+.master .portrait{aspect-ratio:3/4;border-radius:10px;background-size:cover;background-position:center;background-color:var(--velvet);border:1px solid var(--line);position:sticky;top:110px}
 .master .role{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
 .master h1{font-family:var(--serif);font-size:clamp(44px,6vw,72px);font-weight:400;margin:12px 0 28px}
-.master .bio p{color:#c4c4ca;font-weight:300;line-height:1.8;font-size:16px;margin-bottom:18px}
+.master .bio p{color:var(--pearl-dim);font-weight:300;line-height:1.8;font-size:16px;margin-bottom:18px}
 .master .serves{margin-top:36px}
-.master .serves .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#5f5f66;margin-bottom:16px}
+.master .serves .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist-dim);margin-bottom:16px}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:40px;padding:9px 18px;font-size:13px;margin:0 8px 8px 0;transition:all .25s}
 .chip:hover{background:#fff;color:#111;border-color:#fff}
 
 /* FOOTER */
-footer{background:#000;padding:50px 24px;text-align:center;border-top:1px solid var(--line)}
+footer{background:var(--night);padding:50px 24px;text-align:center;border-top:1px solid var(--line)}
 footer .brand{font-family:var(--serif);font-size:20px;letter-spacing:.3em;padding-left:.3em}
 footer .soc{display:flex;gap:26px;justify-content:center;margin:24px 0;font-size:13px;letter-spacing:.08em}
 footer .soc a{color:var(--grey)}footer .soc a:hover{color:#fff}
-footer small{color:#4a4a50;font-size:12px}
+footer small{color:var(--mist-dim);font-size:12px}
 
 @media(max-width:900px){
   header nav{display:none}
@@ -559,7 +503,8 @@ footer small{color:#4a4a50;font-size:12px}
 .js .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   .js .reveal{opacity:1;transform:none;transition:none}
-  #hero .wall .col,#hero .cue i{animation:none}
+  .hero2 .h-arch img,.hero2 .halo::after{animation:none}
+  .hero2 .h-arch img:first-child{opacity:1}
 }
 
 /* ---- FOKUS KLAWIATURY ----
@@ -574,7 +519,7 @@ footer small{color:#4a4a50;font-size:12px}
 .to-top.show{opacity:1;pointer-events:auto}
 .to-top:hover{background:rgba(45,45,50,.92)}
 .mcta{position:fixed;left:0;right:0;bottom:0;z-index:95;display:none;padding:11px 14px;
-  background:rgba(8,8,9,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  background:rgba(17,11,15,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
 .mcta .btn{display:block;min-width:0;width:100%}
 /* Pasek wchodzi dopiero za hero (klasa past-hero z app.js) i wjeżdża z dołu. */
 .mcta{transform:translateY(110%);transition:transform .32s cubic-bezier(.2,.7,.3,1)}
@@ -584,24 +529,24 @@ body.past-hero .mcta{transform:none}
 
 /* ---- OPEN NOW BADGE ---- */
 .open-badge{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.03em;margin-top:14px;
-  padding:7px 14px;border-radius:40px;border:1px solid var(--line);color:#dcdce0}
+  padding:7px 14px;border-radius:40px;border:1px solid var(--line);color:var(--pearl-dim)}
 .open-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#888}
 .open-badge.open::before{background:#48c774;box-shadow:0 0 0 3px rgba(72,199,116,.22)}
 .open-badge.closed::before{background:#e06060}
 
 /* ---- FAQ ---- */
-.svc-seo{background:#0e0e10}
+.svc-seo{background:var(--velvet)}
 .prose{max-width:820px;margin:34px auto 0}
-.prose p{color:#b9b9bf;font-weight:300;line-height:1.8;font-size:16px;margin:0 0 20px}
+.prose p{color:var(--pearl-dim);font-weight:300;line-height:1.8;font-size:16px;margin:0 0 20px}
 .prose p:last-child{margin-bottom:0}
-.rel-block{background:#0b0b0c;padding-bottom:70px}
+.rel-block{background:var(--night-2);padding-bottom:70px}
 .rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
 @media(max-width:760px){.rel-grid{grid-template-columns:1fr}}
 .rel-card{display:block;padding:22px 24px;border:1px solid var(--line);border-radius:2px;
   text-decoration:none;transition:border-color .3s,background .3s}
-.rel-card:hover{border-color:var(--gold);background:#121214}
+.rel-card:hover{border-color:var(--gold);background:var(--velvet-2)}
 .rel-n{display:block;font-family:var(--serif);font-size:19px;color:#fff;margin-bottom:6px}
-.rel-d{display:block;font-size:13px;color:#8a8a91;font-weight:300;line-height:1.6}
+.rel-d{display:block;font-size:13px;color:var(--mist);font-weight:300;line-height:1.6}
 .faq{max-width:820px;margin:52px auto 0}
 .faq-item{border-bottom:1px solid var(--line)}
 .faq-q{width:100%;text-align:left;background:none;border:0;color:#fff;font-family:var(--serif);font-size:clamp(19px,2.4vw,23px);
@@ -610,14 +555,14 @@ body.past-hero .mcta{transform:none}
   font-size:24px;font-weight:300;color:var(--grey);transition:transform .3s}
 .faq-item.open .faq-q::after{content:"−"}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
-.faq-a p{color:#b9b9bf;font-weight:300;line-height:1.7;font-size:15px;padding:0 0 24px;margin:0}
+.faq-a p{color:var(--pearl-dim);font-weight:300;line-height:1.7;font-size:15px;padding:0 0 24px;margin:0}
 
 /* ---- GIFT CARDS ---- */
 .gift-wrap{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;
   border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.gift-body{padding:clamp(36px,5vw,60px);background:#0d0d0f}
+.gift-body{padding:clamp(36px,5vw,60px);background:var(--velvet)}
 .gift-body h2{font-family:var(--serif);font-size:clamp(30px,4vw,48px);font-weight:400}
-.gift-body p{margin:18px 0 32px;color:#b9b9bf;font-weight:300;line-height:1.7;font-size:16px}
+.gift-body p{margin:18px 0 32px;color:var(--pearl-dim);font-weight:300;line-height:1.7;font-size:16px}
 .gift-art{background:url('/assets/emblem.png') center/58% no-repeat, radial-gradient(120% 120% at 30% 20%,#241d14,#0a0a0c);
   min-height:240px}
 @media(max-width:760px){.gift-wrap{grid-template-columns:1fr}.gift-art{min-height:170px}}
@@ -643,21 +588,21 @@ body.past-hero .mcta{transform:none}
 @media(max-width:600px){.lb .lb-nav{font-size:34px;padding:8px 12px}}
 
 /* ---- KALKULATOR ---- */
-#kalk{padding:130px 24px 170px;background:#0b0b0c;min-height:100vh}
+#kalk{padding:130px 24px 170px;background:var(--night-2);min-height:100vh}
 .calc{max-width:900px;margin:44px auto 0}
-.calc-cat{margin-bottom:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d0d0f}
+.calc-cat{margin-bottom:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--velvet)}
 .calc-cat>summary{list-style:none;cursor:pointer;padding:20px 24px;font-family:var(--serif);font-size:23px;font-weight:400;
   display:flex;justify-content:space-between;align-items:center}
 .calc-cat>summary::-webkit-details-marker{display:none}
 .calc-cat>summary::after{content:"+";color:var(--grey);font-size:22px;font-family:var(--sans)}
 .calc-cat[open]>summary::after{content:"−"}
 .calc-row{display:flex;align-items:center;gap:15px;padding:15px 24px;border-top:1px solid var(--line);cursor:pointer}
-.calc-row:hover{background:#141417}
+.calc-row:hover{background:var(--velvet-2)}
 .calc-row input{width:18px;height:18px;accent-color:#fff;cursor:pointer;flex:none}
 .calc-row .cn{flex:1;font-weight:300;font-size:15px}
-.calc-row .cp{font-family:var(--serif);font-size:18px;white-space:nowrap;color:#dcdce0}
-.calc-note{max-width:900px;margin:22px auto 0;color:#5f5f66;font-size:13px;text-align:center;line-height:1.6}
-.calc-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;background:rgba(8,8,9,.96);backdrop-filter:blur(12px);
+.calc-row .cp{font-family:var(--serif);font-size:18px;white-space:nowrap;color:var(--pearl-dim)}
+.calc-note{max-width:900px;margin:22px auto 0;color:var(--mist-dim);font-size:13px;text-align:center;line-height:1.6}
+.calc-bar{position:fixed;left:0;right:0;bottom:0;z-index:95;background:rgba(17,11,15,.96);backdrop-filter:blur(12px);
   border-top:1px solid var(--line);padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .calc-bar .sum{font-family:var(--serif);font-size:27px;line-height:1.1}
 .calc-bar .sum small{display:block;font-family:var(--sans);font-size:11px;color:var(--grey);letter-spacing:.14em;text-transform:uppercase}
@@ -668,7 +613,7 @@ body.past-hero .mcta{transform:none}
 
 /* ---- PORTFOLIO FILTER ---- */
 .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:40px auto 8px;max-width:900px}
-.filters button{appearance:none;background:transparent;border:1px solid var(--line);border-radius:40px;color:#cfcfd4;
+.filters button{appearance:none;background:transparent;border:1px solid var(--line);border-radius:40px;color:var(--pearl-dim);
   font-family:var(--sans);font-size:13px;letter-spacing:.03em;padding:9px 18px;cursor:pointer;transition:all .2s}
 .filters button:hover{border-color:rgba(255,255,255,.4)}
 .filters button.active{background:#fff;color:#111;border-color:#fff}
@@ -697,7 +642,7 @@ body.past-hero .mcta{transform:none}
   align-items:center;opacity:.7;transition:opacity .2s}
 .s-open:hover{opacity:1}
 .drawer a[data-search-open]{color:var(--gold)}
-.s-box{position:fixed;inset:0;z-index:300;display:none;background:rgba(4,4,6,.82);
+.s-box{position:fixed;inset:0;z-index:300;display:none;background:rgba(10,6,9,.84);
   backdrop-filter:blur(6px);padding:12vh 20px 20px}
 .s-box.on{display:block}
 body.search-open{overflow:hidden}
@@ -724,13 +669,131 @@ body.search-open{overflow:hidden}
 .s-hint{border-top:1px solid var(--line)}
 .s-box.has-results .s-hint{display:none}
 @media(max-width:560px){.s-box{padding:8vh 12px 12px}.s-row{padding:12px 14px}}
+/* =====================================================================
+   MOTYW "NOKTURN" (2026-12-05)
+   Sygnatura: aureola — cienka elipsa nad wordmarkiem z wedrujacym
+   blikiem; ten sam luk wraca jako okno-luk w hero i kadr portretow.
+   Lakier (czerwien) tylko na glownym CTA. Reszta cicha.
+   ===================================================================== */
+body{background:var(--night)}
+::selection{background:var(--lacquer);color:#fff}
+header .brand,footer .brand{font-family:var(--serif);font-weight:400}
+header.solid{background:rgba(17,11,15,.88)}
+
+.btn{border-radius:999px;font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:.14em;
+  min-width:236px;padding:15px 28px;backdrop-filter:none;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.btn.solid{background:var(--lacquer);color:#fff7f5}
+.btn.solid:hover{background:var(--lacquer-2)}
+.btn.ghost{background:transparent;color:var(--pearl);border:1px solid rgba(243,234,230,.28)}
+.btn.ghost:hover{background:rgba(243,234,230,.06);border-color:var(--pearl)}
+.btn.sm{min-width:auto;padding:10px 20px;font-size:11px}
+.btn:active{transform:translateY(1px)}
+
+/* HERO */
+.hero2{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.08fr .92fr;
+  align-items:center;gap:5vw;padding:118px 6vw 64px;overflow:hidden;
+  background:radial-gradient(60% 70% at 18% 46%,rgba(60,19,34,.62),transparent 72%),
+             radial-gradient(40% 50% at 86% 80%,rgba(60,19,34,.35),transparent 70%),var(--night)}
+.hero2 .h-copy{text-align:left;max-width:640px}
+.hero2 .eyebrow{color:var(--champagne);opacity:.9;margin-bottom:34px}
+.hero2 .h-mark{position:relative;width:min(560px,100%);margin-top:30px}
+.hero2 .logo{width:100%;height:auto;filter:drop-shadow(0 10px 34px rgba(0,0,0,.55))}
+.halo{position:absolute;left:50%;top:-22px;width:46%;aspect-ratio:5.2/1;transform:translateX(-50%);
+  border-radius:50%;border:1.5px solid rgba(212,185,143,.5);
+  box-shadow:0 0 26px rgba(212,185,143,.22),inset 0 0 14px rgba(212,185,143,.12);pointer-events:none}
+@property --ha{syntax:'<angle>';initial-value:0deg;inherits:false}
+.halo::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;padding:1.5px;
+  background:conic-gradient(from var(--ha),transparent 0 62%,rgba(255,246,230,.95) 74%,transparent 86%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:haloSpin 9s linear infinite}
+@keyframes haloSpin{to{--ha:360deg}}
+.hero2 .rating{margin-top:40px;font-size:14px;letter-spacing:.06em;color:var(--pearl-dim)}
+.hero2 .btns{justify-content:flex-start;padding:0;margin-top:40px}
+.h-arch{position:relative;justify-self:end;width:min(100%,500px);aspect-ratio:3/4;max-height:76vh;
+  border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--velvet)}
+.h-arch::after{content:"";position:absolute;inset:12px;border-radius:999px 999px 2px 2px;
+  border:1px solid rgba(243,234,230,.28);pointer-events:none}
+.h-arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  animation:archFade 25s ease-in-out infinite both}
+@keyframes archFade{0%{opacity:0}4%{opacity:1}20%{opacity:1}24%{opacity:0}100%{opacity:0}}
+@media(max-width:900px){
+  .hero2{grid-template-columns:1fr;gap:44px;padding:108px 22px 56px;text-align:center;
+    background:radial-gradient(90% 50% at 50% 26%,rgba(60,19,34,.6),transparent 72%),var(--night)}
+  .hero2 .h-copy{text-align:center;margin:0 auto}
+  .hero2 .eyebrow{margin-bottom:36px}
+  .hero2 .h-mark{margin:0 auto;width:min(480px,88vw)}
+  .halo{top:-16px}
+  .hero2 .btns{justify-content:center}
+  .h-arch{justify-self:center;width:min(78vw,360px);max-height:none}
+}
+
+/* NAGLOWKI SEKCJI: mala aureola zamiast zlotej kreski */
+.section-head h2{font-weight:400;letter-spacing:.01em}
+.section-head h2::after{content:none}
+.section-head::before{content:"";display:block;width:44px;height:11px;margin:0 auto 24px;
+  border:1px solid var(--champagne);border-radius:50%;opacity:.75}
+.section-head p{color:var(--mist)}
+
+/* KARTY USLUG: podpis na zdjeciu, 4 kolumny = pelne 2 rzedy dla 8 kategorii */
+.grid{grid-template-columns:repeat(4,1fr);gap:16px}
+.card{border-radius:4px;background:var(--velvet)}
+.card::after{border-radius:4px}
+.card:hover::after{box-shadow:inset 0 0 0 1px rgba(212,185,143,.55)}
+.card .thumb{aspect-ratio:3/4;transition:transform .6s cubic-bezier(.2,.7,.3,1),filter .35s}
+.card:hover .thumb{transform:scale(1.035)}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 20px;
+  background:linear-gradient(180deg,transparent,rgba(17,11,15,.78) 45%,rgba(17,11,15,.94))}
+.card .cap::before{content:none}
+.card h3{font-size:27px;font-weight:400;line-height:1.05}
+.card .price{color:var(--champagne)}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+  .card .thumb{aspect-ratio:3/4}
+  .card .cap{padding:46px 12px 12px}
+  .card h3{font-size:20px}
+}
+
+/* SPLIT */
+.split .body{background:var(--night-2)}
+.split .body h2{font-weight:400}
+.split .eyebrow{color:var(--champagne)}
+
+/* ZESPOL: portrety w luku */
+.team{grid-template-columns:repeat(3,1fr);max-width:980px;margin:60px auto 0;gap:46px 30px}
+.member .ph{border-radius:999px 999px 4px 4px;border:0;transition:box-shadow .35s}
+.member:hover .ph{box-shadow:0 0 0 1px var(--champagne),0 0 0 8px var(--night),0 0 0 9px rgba(212,185,143,.45)}
+.member h4{font-size:27px;font-weight:400;margin-top:20px}
+.member span{font-size:11px;letter-spacing:.18em;color:var(--mist)}
+.ph.noph,.portrait.noph{background:radial-gradient(80% 60% at 50% 30%,var(--wine),var(--velvet))!important}
+.ph.noph::after,.portrait.noph::after{content:attr(data-i);position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;font-family:var(--serif);font-size:96px;color:var(--champagne);opacity:.7;z-index:0}
+.master .portrait{border-radius:999px 999px 6px 6px;border:0}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,1fr);gap:34px 16px}.member h4{font-size:22px}}
+
+/* OPINIE */
+.review{background:var(--velvet);border:0;border-radius:4px}
+.review p{color:var(--pearl-dim)}
+.review .who b{color:var(--pearl)}
+
+/* PODSTRONY */
+.subhero .scrim{background:linear-gradient(180deg,rgba(17,11,15,.35),rgba(17,11,15,.55) 45%,rgba(17,11,15,.95))}
+.subhero h1,.master h1,.price-item h3,.price-item .amt{font-weight:400}
+.subhero .eyebrow{color:var(--champagne)}
+.chip:hover,.filters button.active{background:var(--pearl);color:var(--night);border-color:var(--pearl)}
+.calc-row input{accent-color:var(--lacquer)}
+footer{background:var(--night)}
+.price-item .book .btn.solid{background:transparent;color:var(--pearl);border:1px solid rgba(243,234,230,.26)}
+.price-item .book .btn.solid:hover{background:var(--lacquer);border-color:var(--lacquer);color:#fff7f5}
+
 """
 
 # ---------------------------------------------------------------------------
 # SZABLONY
 # ---------------------------------------------------------------------------
-_FONT_CSS = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500"
-             "&family=Inter:wght@300;400;500;600&display=swap")
+# Forum (rzymskie kapitaliki, "anielskie" napisy) + Manrope — oba z cyrylica
+# i latin-ext, bo strona jest po polsku, ukrainsku i rosyjsku.
+_FONT_CSS = ("https://fonts.googleapis.com/css2?family=Forum"
+             "&family=Manrope:wght@300;400;500;600&display=swap")
 # Arkusz z Google Fonts blokowal pierwsze malowanie strony (LCP). Ladujemy go
 # asynchronicznie: media="print" -> przegladarka nie czeka, onload wlacza go dla ekranu.
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -1116,8 +1179,27 @@ def category_card_image(slug, fallback_grad):
     return bg(f"assets/usluga-{slug}.jpg", fallback_grad)
 
 
+HERO_ARCH = ["assets/gallery/manicure/41.jpg", "assets/gallery/makijaz/08.jpg", "assets/gallery/rzesy/03.jpg",
+             "assets/gallery/manicure/33.jpg", "assets/gallery/makijaz/05.jpg"]
+
+
+def hero_arch_html():
+    """Okno-luk w hero: prace salonu przenikaja sie co kilka sekund (CSS)."""
+    files = [f for f in HERO_ARCH if os.path.exists(os.path.join(ROOT, f))]
+    n = len(files)
+    lazy = 'loading="lazy" '
+    return "".join(
+        f'<img src="/{f}" alt="" decoding="async" {"" if k == 0 else lazy}'
+        f'style="animation-delay:{k * 5}s;--n:{n}">' for k, f in enumerate(files))
+
+
+def has_photo(m):
+    """' noph' gdy mistrzyni nie ma jeszcze zdjecia — wtedy pokazujemy inicjal."""
+    return "" if os.path.exists(os.path.join(ROOT, f"assets/mistrz-{m['slug']}.jpg")) else " noph"
+
+
 def build_index():
-    wall = hero_wall_html()
+    arch = hero_arch_html()
     cards = ""
     grads = ["linear-gradient(150deg,#26201d,#0a0a0c)", "linear-gradient(150deg,#1d2226,#0a0a0c)",
              "linear-gradient(150deg,#231d24,#0a0a0c)", "linear-gradient(150deg,#20261f,#0a0a0c)"]
@@ -1141,7 +1223,7 @@ def build_index():
         mrole = P("role_" + m['slug']) or m['role']
         members += f"""
         <a class="member" href="{murl}">
-          <div class="ph" data-i="{m['name'][0]}" style="{bg('assets/mistrz-'+m['slug']+'.jpg','linear-gradient(160deg,#26262c,#0e0e11)')}"></div>
+          <div class="ph{has_photo(m)}" data-i="{m['name'][0]}" style="{bg('assets/mistrz-'+m['slug']+'.jpg','linear-gradient(160deg,#2a1820,#110b0f)')}"></div>
           <h4>{m['name']}</h4><span data-i18n="role_{m['slug']}">{mrole}</span>
         </a>"""
 
@@ -1150,8 +1232,8 @@ def build_index():
     rv = ""
     for i, r in enumerate(REVIEWS):
         rv += f"""
-        <div class="review"><div class="stars">★★★★★</div><p>„<span data-i18n="rev{i}_text">{r['text']['pl']}</span>”</p>
-          <div class="who"><b>{r['who']}</b> · <span data-i18n="rev{i}_svc">{r['svc']['pl']}</span></div></div>"""
+        <div class="review"><div class="stars">★★★★★</div><p>„<span data-i18n="rev{i}_text">{P(f'rev{i}_text')}</span>”</p>
+          <div class="who"><b>{r['who']}</b> · <span data-i18n="rev{i}_svc">{P(f'rev{i}_svc')}</span></div></div>"""
 
     jsonld = {
         "@context": "https://schema.org",
@@ -1189,22 +1271,23 @@ def build_index():
     html += header_html("")
     html += f"""
 <main>
-  <section class="panel has-wall" id="hero">
-    <div class="wall" aria-hidden="true">{wall}</div>
-    <div class="bg"></div>
-    <div class="top">
+  <section class="hero2" id="hero">
+    <div class="h-copy">
       <div class="eyebrow" data-i18n="hero_eyebrow">{P('hero_eyebrow')}</div>
-      <img class="logo" src="/assets/logo.png" alt="BAD ANGEL Beauty Salon">
+      <div class="h-mark">
+        <span class="halo" aria-hidden="true"></span>
+        <img class="logo" src="/assets/logo-tight.png" alt="BAD ANGEL Beauty Salon" width="898" height="226">
+      </div>
       <div class="rating"><span class="stars">{STARS}</span> &nbsp;<span data-i18n="hero_rating">{P('hero_rating')}</span></div>
+      <div class="btns">
+        <a class="btn solid" href="{BOOK}" target="_blank" rel="noopener" data-i18n="btn_book_visit">{P('btn_book_visit')}</a>
+        <a class="btn ghost" href="#uslugi" data-i18n="btn_see_services">{P('btn_see_services')}</a>
+      </div>
     </div>
-    <div class="bottom"><div class="btns">
-      <a class="btn solid" href="{BOOK}" target="_blank" rel="noopener" data-i18n="btn_book_visit">{P('btn_book_visit')}</a>
-      <a class="btn ghost" href="#uslugi" data-i18n="btn_see_services">{P('btn_see_services')}</a>
-    </div></div>
-    <div class="cue" aria-hidden="true"><i></i><span data-i18n="hero_cue">{P('hero_cue')}</span></div>
+    <div class="h-arch" aria-hidden="true">{arch}</div>
   </section>
 
-  <section class="block" id="uslugi" style="background:#0b0b0c">
+  <section class="block" id="uslugi" style="background:var(--night-2)">
     <div class="wrap">
       <div class="section-head reveal"><h2 data-i18n="sec_services_title">{P('sec_services_title')}</h2><p data-i18n="sec_services_sub">{P('sec_services_sub')}</p></div>
       <div class="grid">{cards}</div>
@@ -1217,7 +1300,7 @@ def build_index():
       <div class="eyebrow">Manicure &amp; Nails</div>
       <h2 data-i18n="feat1_title">{P('feat1_title')}</h2>
       <p data-i18n="feat1_text">{P('feat1_text')}</p>
-      <div class="btns"><a class="btn solid" href="{U('usluga-manicure.html')}" data-i18n="btn_see_services">{P('btn_see_services')}</a></div>
+      <div class="btns"><a class="btn ghost" href="{U('usluga-manicure.html')}" data-i18n="btn_see_services">{P('btn_see_services')}</a></div>
     </div>
   </section>
   <section class="split reveal">
@@ -1225,12 +1308,12 @@ def build_index():
       <div class="eyebrow" data-i18n="feat2_eyebrow">{P('feat2_eyebrow')}</div>
       <h2 data-i18n="feat2_title">{P('feat2_title')}</h2>
       <p data-i18n="feat2_text">{P('feat2_text')}</p>
-      <div class="btns"><a class="btn solid" href="{U('usluga-rzesy.html')}" data-i18n="btn_see_services">{P('btn_see_services')}</a></div>
+      <div class="btns"><a class="btn ghost" href="{U('usluga-rzesy.html')}" data-i18n="btn_see_services">{P('btn_see_services')}</a></div>
     </div>
     <div class="media" style="{bg('assets/feature-lashes.jpg','linear-gradient(135deg,#221a1f,#0a0a0c)')}"></div>
   </section>
 
-  <section class="block" id="efekty" style="background:#0b0b0c">
+  <section class="block" id="efekty" style="background:var(--night-2)">
     <div class="wrap">
       <div class="section-head reveal"><h2 data-i18n="ba_title">{P('ba_title')}</h2><p data-i18n="ba_sub">{P('ba_sub')}</p></div>
       <div class="ba-pair">
@@ -1260,14 +1343,14 @@ def build_index():
     </div>
   </section>
 
-  <section class="block" id="zespol" style="background:#000">
+  <section class="block" id="zespol" style="background:var(--night)">
     <div class="wrap">
       <div class="section-head reveal"><h2 data-i18n="sec_team_title">{P('sec_team_title')}</h2><p data-i18n="sec_team_sub">{P('sec_team_sub')}</p></div>
       <div class="team">{members}</div>
     </div>
   </section>
 
-  <section class="block" id="opinie" style="background:#0b0b0c">
+  <section class="block" id="opinie" style="background:var(--night-2)">
     <div class="wrap">
       <div class="section-head reveal"><h2 data-i18n="sec_reviews_title">{P('sec_reviews_title')}</h2><p><span class="stars">{STARS}</span> &nbsp;<span data-i18n="sec_reviews_sub">{P('sec_reviews_sub')}</span></p></div>
       <div class="reviews">{rv}</div>
@@ -1275,7 +1358,7 @@ def build_index():
     </div>
   </section>
 
-  <section class="block" id="faq" style="background:#0b0b0c">
+  <section class="block" id="faq" style="background:var(--night-2)">
     <div class="wrap">
       <div class="section-head reveal"><h2 data-i18n="faq_title">{P('faq_title')}</h2></div>
       <div class="faq">
@@ -1287,7 +1370,7 @@ def build_index():
     </div>
   </section>
 
-  <section class="block" id="share" style="background:#000">
+  <section class="block" id="share" style="background:var(--night)">
     <div class="wrap" style="text-align:center">
       <div class="section-head reveal"><h2 data-i18n="share_title">{P('share_title')}</h2><p data-i18n="share_sub">{P('share_sub')}</p></div>
       <div class="share-row">
@@ -1299,7 +1382,7 @@ def build_index():
     </div>
   </section>
 
-  <section class="block" id="kontakt" style="background:#000">
+  <section class="block" id="kontakt" style="background:var(--night)">
     <div class="wrap">
       <div class="section-head reveal"><h2 data-i18n="sec_contact_title">{P('sec_contact_title')}</h2><p data-i18n="sec_contact_sub">{P('sec_contact_sub')}</p></div>
       <div class="contact-grid">
@@ -1332,7 +1415,7 @@ def landing_links_html(slug):
         f'<span class="rel-n">{l["h1"]}</span>'
         f'<span class="rel-d">{l["lead"]}</span></a>' for l in ls)
     return f"""
-  <section class="block rel-block" style="background:#0e0e10;padding-bottom:0">
+  <section class="block rel-block" style="background:var(--velvet);padding-bottom:0">
     <div class="wrap">
       <div class="section-head reveal"><h2>Szczegółowo o zabiegach</h2></div>
       <div class="rel-grid reveal">{cards}</div>
@@ -1445,7 +1528,7 @@ def build_service(c):
             imgs += (f'<img loading="lazy" decoding="async" src="/{rel}"{dim_attr(rel)}'
                      f' alt="{gallery_alt(c["slug"], c["name"], i)}">')
         gallery = f"""
-  <section class="block" style="background:#000;padding-top:40px">
+  <section class="block" style="background:var(--night);padding-top:40px">
     <div class="section-head reveal"><h2 data-i18n="gallery_title">{P('gallery_title')}</h2><p>{len(gfiles)} <span data-i18n="gallery_photos">{P('gallery_photos')}</span></p></div>
     <div class="gallery"><div class="cols">{imgs}</div></div>
   </section>"""
@@ -1462,7 +1545,7 @@ def build_service(c):
         faq_block = ""
         if faq_items:
             faq_block = f"""
-  <section class="block" id="faq" style="background:#0b0b0c">
+  <section class="block" id="faq" style="background:var(--night-2)">
     <div class="wrap">
       <div class="section-head reveal"><h2 data-i18n="faq_title">{P('faq_title')}</h2></div>
       <div class="faq">{faq_items}</div>
@@ -1607,7 +1690,7 @@ def build_landing(l):
             imgs += (f'<img loading="lazy" decoding="async" src="/{rel}"{dim_attr(rel)}'
                      f' alt="{l["h1"]} — praca salonu BAD ANGEL, Szczecin (nr {i + 1})">')
         gallery = f"""
-  <section class="block" style="background:#000;padding-top:40px">
+  <section class="block" style="background:var(--night);padding-top:40px">
     <div class="section-head reveal"><h2>Nasze prace</h2></div>
     <div class="gallery"><div class="cols">{imgs}</div></div>
   </section>"""
@@ -1651,7 +1734,7 @@ def build_landing(l):
     </div>
   </section>
 
-  <section class="block" id="faq" style="background:#0b0b0c">
+  <section class="block" id="faq" style="background:var(--night-2)">
     <div class="wrap">
       <div class="section-head reveal"><h2>Częste pytania</h2></div>
       <div class="faq">{faq_items}</div>
@@ -1705,7 +1788,7 @@ def build_master(m):
             imgs += (f'<img loading="lazy" decoding="async" src="/{rel}"{dim_attr(rel)}'
                      f' alt="{gallery_alt(cat, m["name"], i)} — {m["name"]}, Salon Urody BAD ANGEL Szczecin">')
         works = f"""
-  <section class="block" style="background:#000;padding:0 0 40px">
+  <section class="block" style="background:var(--night);padding:0 0 40px">
     <div class="section-head reveal">
       <h2><span data-i18n="master_works_by">{P('master_works_by')}</span> {m['gen']}</h2>
       <p>{len(wfiles)} <span data-i18n="gallery_photos">{P('gallery_photos')}</span></p>
@@ -1723,7 +1806,7 @@ def build_master(m):
     <a href="{U()}" data-i18n="crumb_home">{P('crumb_home')}</a> &nbsp;/&nbsp; <a href="{U()}#zespol" data-i18n="nav_team">{P('nav_team')}</a> &nbsp;/&nbsp; {m['name']}
   </div>
   <section class="master">
-    <div class="portrait" style="{bg('assets/mistrz-'+m['slug']+'.jpg','linear-gradient(160deg,#26262c,#0e0e11)')}"></div>
+    <div class="portrait{has_photo(m)}" data-i="{m['name'][0]}" style="{bg('assets/mistrz-'+m['slug']+'.jpg','linear-gradient(160deg,#2a1820,#110b0f)')}"></div>
     <div>
       <div class="role" data-i18n="role_{m['slug']}">{mrole}</div>
       <h1>{m['name']}</h1>
@@ -1807,7 +1890,7 @@ def build_portfolio():
     html += header_html("portfolio.html")
     html += f"""
 <main>
-  <section class="block" style="padding-top:120px;background:#0b0b0c">
+  <section class="block" style="padding-top:120px;background:var(--night-2)">
     <div class="wrap">
       <div class="section-head reveal"><h2 data-i18n="portfolio_title">{P('portfolio_title')}</h2><p data-i18n="portfolio_sub">{P('portfolio_sub')}</p></div>
       <div class="filters" id="pfFilters">{fbtns}</div>
