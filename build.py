@@ -87,7 +87,7 @@ def A(path):
     return "/" + path.lstrip("/")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-VER = "20"  # cache-busting wersja dla styles.css / translations.js / app.js
+VER = "21"  # cache-busting wersja dla styles.css / translations.js / app.js
 BOOKSY = "https://badangel86.booksy.com/a/"
 # Numer telefonu — mocny sygnal lokalny (NAP) dla Google. Uzupelnic!
 PHONE = ""
@@ -405,7 +405,7 @@ def lang_switch(page="", alt_page=None):
 def header_html(page="", alt_page=None):
     return f"""
 <header id="topbar">
-  <a href="{U()}" class="brand">BAD&nbsp;ANGEL</a>
+  <a href="{U()}" class="brand"><img src="/assets/logo-tight.png" alt="BAD ANGEL Beauty Salon" width="898" height="226"></a>
   <nav>
     <a href="{U()}#uslugi" data-i18n="nav_services">{P('nav_services')}</a>
     <a href="{U('portfolio.html')}" data-i18n="nav_portfolio">{P('nav_portfolio')}</a>
@@ -464,7 +464,7 @@ def footer_html():
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <div class="brand">BAD&nbsp;ANGEL</div>
+        <div class="brand"><img src="/assets/logo-tight.png" alt="BAD ANGEL Beauty Salon" width="898" height="226" loading="lazy"></div>
         <p class="tag">{P('foot_tag')}</p>
         <div class="soc">
           <a href="{IG}" target="_blank" rel="noopener">Instagram</a>
@@ -766,7 +766,7 @@ def build_index():
     look = "".join(
         f'<a href="{U("portfolio.html")}" tabindex="-1"><img src="/{f}" alt="" decoding="async" width="500" height="625"></a>'
         for f in lookbook_files())
-    ticker = "".join(f'<a href="{U("usluga-" + c["slug"] + ".html")}">{cat_names[c["slug"]]}</a>' for c in CATEGORIES)
+    ticker = "".join(f'<a tabindex="-1" href="{U("usluga-" + c["slug"] + ".html")}">{cat_names[c["slug"]]}</a>' for c in CATEGORIES)
     faq_items = "".join(
         f'<div class="faq-item"><button class="faq-q">{P(f"faq_q{k}")}</button>'
         f'<div class="faq-a"><p>{P(f"faq_a{k}")}</p></div></div>'
@@ -822,7 +822,7 @@ def build_index():
         </div>
         <div class="hx-proof">
           <div class="num">{RATING}</div>
-          <div class="lbl"><span class="stars">{STARS}</span>{P('hero_rating')}</div>
+          <div class="lbl"><span class="stars">{STARS}</span>{P('hero_rating').replace(RATING + ' · ', '')}</div>
           <div class="sep"></div>
           <div class="lbl"><b>aleja Wyzwolenia 5/10</b><br>09:00 – 20:00 · {P('hours_daily')}</div>
         </div>
@@ -912,7 +912,7 @@ def build_index():
         {h2('rev_h_a', 'rev_h_b')}
         <div class="num">{RATING}</div>
         <span class="stars">{STARS}</span>
-        <p>{P('sec_reviews_sub')}</p>
+        <p>{P('hero_rating').replace(RATING + ' · ', '')}</p>
         {ALL_REVIEWS_BTN}
       </div>
       <div class="reviews">{rv}</div>
